@@ -30,10 +30,9 @@ class PantallaProducto extends StatelessWidget {
       bottomNavigationBar: BottomAppBar(
         color: Colors.blue,
         child: Row(
-          spacing: 16.0,
           children: [
-            Column(children: [Icon(Icons.favorite), Text("Favoritos")]),
-            Column(children: [Icon(Icons.shopping_cart), Text("Ordenar")]),
+            Column(mainAxisSize: MainAxisSize.min ,children: [Icon(Icons.favorite), Text("Favoritos")]),
+            Column(mainAxisSize: MainAxisSize.min ,children: [Icon(Icons.shopping_cart), Text("Ordenar")]),
           ],
         ),
       ),
