@@ -30,11 +30,33 @@ class PantallaProducto extends StatelessWidget {
       bottomNavigationBar: BottomAppBar(
         color: Colors.blue,
         child: Row(
+          spacing: 30,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(mainAxisSize: MainAxisSize.min ,children: [Icon(Icons.favorite), Text("Favoritos")]),
-            Column(mainAxisSize: MainAxisSize.min ,children: [Icon(Icons.shopping_cart), Text("Ordenar")]),
+            Column(
+              children: [
+                Row(children: [Icon(Icons.favorite)]),
+                Row(children: [Text("Favoritos")]),
+              ],
+            ),
+            Column(
+              children: [
+                Row(children: [Icon(Icons.shopping_cart)]),
+                Row(children: [Text("Ordenar")]),
+              ],
+            ),
           ],
         ),
+      ),
+      body: Row(
+        children: [
+          Expanded(flex: 1, child: Image.network(producto.imagenURL,alignment: Alignment.topCenter,)),
+          Row(mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+            Text("${producto.titulo} - ${producto.precio}€"),
+            Container(alignment: Alignment.topCenter, child: Text(producto.descripcion))
+          ],)
+        ],
       ),
     );
   }
