@@ -17,14 +17,6 @@ class PantallaProducto extends StatelessWidget {
             style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
           ),
         ),
-        actions: [
-          IconButton(
-            icon: Icon(CupertinoIcons.back),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-          ),
-        ],
         backgroundColor: Colors.blue,
       ),
       bottomNavigationBar: BottomAppBar(
@@ -48,14 +40,26 @@ class PantallaProducto extends StatelessWidget {
           ],
         ),
       ),
-      body: Row(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(flex: 1, child: Image.network(producto.imagenURL,alignment: Alignment.topCenter,)),
-          Row(mainAxisAlignment: MainAxisAlignment.end,
+          SizedBox(child: Image.network(producto.imagenURL,fit: BoxFit.cover,)),
+          Column(
             children: [
-            Text("${producto.titulo} - ${producto.precio}€"),
-            Container(alignment: Alignment.topCenter, child: Text(producto.descripcion))
-          ],)
+              Row(
+                children: [
+                  Column(
+                    children: [
+                      Text.rich(
+                        TextSpan(text: producto.titulo),
+                        style: TextStyle(height: 32),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     );

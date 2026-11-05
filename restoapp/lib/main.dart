@@ -45,22 +45,21 @@ class RestoApp extends StatelessWidget {
               ),
               title: Text(productos[index].titulo),
               subtitle: Text(
-                "${productos[index]
-                    .descripcionCorta} - precio: ${productos[index].precio
-                    .toStringAsFixed(2)}",
+                "${productos[index].descripcionCorta} - precio: ${productos[index].precio.toStringAsFixed(2)}",
               ),
               trailing: IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            PantallaProducto(producto: productos[index]),
-                      ),
-                    );
-                  },
-                  icon: Icon(Icons.arrow_right),
-            ),);
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          PantallaProducto(producto: productos[index]),
+                    ),
+                  );
+                },
+                icon: Icon(Icons.arrow_right),
+              ),
+            );
           },
         ),
       ),
