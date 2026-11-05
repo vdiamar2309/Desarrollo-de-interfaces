@@ -27,8 +27,18 @@ class AppCarmeloUno extends StatelessWidget {
                   Expanded(
                     child: Column(
                       children: [
-                        Expanded(child: Container(color: Color.fromRGBO(69, 90, 100,1) ,child: jugador(Colors.blue, 1, "Azul"),),),
-                       Expanded(child:  Container(color: Color.fromRGBO(69, 90, 100,1) ,child:jugador(Colors.red, 2, "Rojo"),))
+                        Expanded(
+                          child: Container(
+                            color: Color.fromRGBO(69, 90, 100, 1),
+                            child: jugador(Colors.blue, 1, "Azul"),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            color: Color.fromRGBO(69, 90, 100, 1),
+                            child: jugador(Colors.red, 2, "Rojo"),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -48,21 +58,23 @@ class AppCarmeloUno extends StatelessWidget {
 
   Widget jugador(MaterialColor c, int numeroJugador, String color) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
+      
       children: [
         Expanded(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text.rich(
+                softWrap: true,
                 TextSpan(
                   text: "Jugador $numeroJugador ($color)",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17,color: Colors.white),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
                 ),
               ),
               Icon(Icons.person, color: c, size: 30),
               Text.rich(
+                softWrap: true,
                 TextSpan(
                   text: "puntos: 120",
                   style: TextStyle(
@@ -80,7 +92,6 @@ class AppCarmeloUno extends StatelessWidget {
   }
 }
 
-//Sé que no hace falta que sea Stateless, simplemente he creado otra clase porque estaba probando cosas mientras tocaba
 class FilasTabla extends StatelessWidget {
   const FilasTabla({super.key});
 
