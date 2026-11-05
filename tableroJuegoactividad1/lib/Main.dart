@@ -10,23 +10,41 @@ class AppCarmeloUno extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: Color.fromRGBO(38, 50, 56, 1),
           title: Text("Tablero Juego Táctico"),
         ),
+        //Creo una columa con 2 filas
         body: Column(
+      children: [
+      Expanded(
+      flex: 2,
+        child: Row(
           children: [
-            Row(
-              children: [
-                Column(children: [SizedBox(width: 40,height: 30,child: Container(color: Colors.blue,),)]),
-                Column(children: [SizedBox(width: 40,height: 30,child: Container(color: Colors.red,),)]),
-              ],
+            Expanded(
+              flex: 2,
+              child: Container(color: Colors.blue),
             ),
-            Row(children: [SizedBox(width: 200,height: 30,child: Container(color: Colors.pink,),)]),
+            Expanded(
+              child: Container(color: Colors.red),
+            ),
           ],
         ),
       ),
+      Expanded(
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(color: Colors.pink),
+            ),
+          ],
+        ),
+      ),
+      ],
+    ),
+      )
     );
   }
 }
