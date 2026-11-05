@@ -97,9 +97,9 @@ class FilasTabla extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color.fromRGBO(84, 110, 122, 1),
           border: Border.all(
-            width: 2,
+            width: 0.1,
           ),
     ),
-      child: const Center(child: Icon(Icons.shield)));
+      child: const Center(child: Icon(Icons.shield,color: Color.fromRGBO(170, 183, 189,1),)));
   }
 }
