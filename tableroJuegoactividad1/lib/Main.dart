@@ -23,10 +23,7 @@ class AppCarmeloUno extends StatelessWidget {
               flex: 2,
               child: Row(
                 children: [
-                  Expanded(
-                    flex: 2,
-                    child: FilasTabla(),
-                  ),
+                  Expanded(flex: 2, child: FilasTabla()),
                   Expanded(child: Container(color: Colors.black)),
                 ],
               ),
@@ -69,7 +66,8 @@ class FilasTabla extends StatelessWidget {
               Expanded(child: casilla()),
             ],
           ),
-        ), Expanded(
+        ),
+        Expanded(
           child: Row(
             children: [
               Expanded(child: casilla()),
@@ -78,7 +76,8 @@ class FilasTabla extends StatelessWidget {
               Expanded(child: casilla()),
             ],
           ),
-        ), Expanded(
+        ),
+        Expanded(
           child: Row(
             children: [
               Expanded(child: casilla()),
@@ -94,12 +93,13 @@ class FilasTabla extends StatelessWidget {
 
   Widget casilla() {
     return Container(
-        decoration: BoxDecoration(
-          color: const Color.fromRGBO(84, 110, 122, 1),
-          border: Border.all(
-            width: 0.1,
-          ),
-    ),
-      child: const Center(child: Icon(Icons.shield,color: Color.fromRGBO(170, 183, 189,1),)));
+      decoration: BoxDecoration(
+        color: const Color.fromRGBO(84, 110, 122, 1),
+        border: Border.all(width: 0.1),
+      ),
+      child: const Center(
+        child: Icon(Icons.shield, color: Color.fromRGBO(170, 183, 189, 1)),
+      ),
+    );
   }
 }
