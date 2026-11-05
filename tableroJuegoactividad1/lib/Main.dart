@@ -47,7 +47,136 @@ class AppCarmeloUno extends StatelessWidget {
             ),
             Expanded(
               child: Row(
-                children: [Expanded(child: Container(color: Colors.pink))],
+                children: [
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Container(
+                          color: Colors.white,
+                          height: 40,
+                          child: Center(
+                            child: Text.rich(
+                              softWrap: true,
+                              TextSpan(
+                                text: "Historial de movimientos",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 17,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: ListView(
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: Colors.blue,
+                                    child: Text('1'),
+                                  ),
+                                  SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text('Jugador 1 ha movido pieza'),
+                                        Text(
+                                          'Caballero a casilla A4',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  Icon(Icons.history),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: Colors.red,
+                                    child: Text('2'),
+                                  ),
+                                  SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text('Jugador 2 ha movido pieza'),
+                                        Text(
+                                          'Caballero a casilla A4',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  Icon(Icons.history),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: Colors.blue,
+                                    child: Text('3'),
+                                  ),
+                                  SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text('Jugador 1 ha movido pieza'),
+                                        Text(
+                                          'Caballero a casilla A4',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  Icon(Icons.history),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: Colors.red,
+                                    child: Text('4'),
+                                  ),
+                                  SizedBox(width: 12),
+
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text('Jugador 2 ha movido pieza'),
+                                        Text(
+                                          'Caballero a casilla A4',
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  Icon(Icons.history),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -58,7 +187,6 @@ class AppCarmeloUno extends StatelessWidget {
 
   Widget jugador(MaterialColor c, int numeroJugador, String color) {
     return Row(
-      
       children: [
         Expanded(
           child: Column(
