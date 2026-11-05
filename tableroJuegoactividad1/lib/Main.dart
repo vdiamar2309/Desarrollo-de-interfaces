@@ -24,7 +24,14 @@ class AppCarmeloUno extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(flex: 2, child: FilasTabla()),
-                  Expanded(child: Container(color: Colors.black)),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(child: Container(color: Color.fromRGBO(69, 90, 100,1) ,child: jugador(Colors.blue, 1, "Azul"),),),
+                       Expanded(child:  Container(color: Color.fromRGBO(69, 90, 100,1) ,child:jugador(Colors.red, 2, "Rojo"),))
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -38,8 +45,42 @@ class AppCarmeloUno extends StatelessWidget {
       ),
     );
   }
+
+  Widget jugador(MaterialColor c, int numeroJugador, String color) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text.rich(
+                TextSpan(
+                  text: "Jugador $numeroJugador ($color)",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17,color: Colors.white),
+                ),
+              ),
+              Icon(Icons.person, color: c, size: 30),
+              Text.rich(
+                TextSpan(
+                  text: "puntos: 120",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey,
+                    fontSize: 11,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
+//Sé que no hace falta que sea Stateless, simplemente he creado otra clase porque estaba probando cosas mientras tocaba
 class FilasTabla extends StatelessWidget {
   const FilasTabla({super.key});
 
