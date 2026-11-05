@@ -106,7 +106,7 @@ class AppCarmeloUno extends StatelessWidget {
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text('Jugador 2 ha movido pieza'),
                                         Text(
@@ -131,7 +131,7 @@ class AppCarmeloUno extends StatelessWidget {
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text('Jugador 1 ha movido pieza'),
                                         Text(
@@ -156,7 +156,7 @@ class AppCarmeloUno extends StatelessWidget {
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text('Jugador 2 ha movido pieza'),
                                         Text(
