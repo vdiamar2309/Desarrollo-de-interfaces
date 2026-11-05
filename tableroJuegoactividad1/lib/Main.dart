@@ -27,8 +27,8 @@ class AppCarmeloUno extends StatelessWidget {
                   Expanded(
                     child: Column(
                       children: [
-                        Container(color: Color.fromRGBO(69, 90, 100,1) ,child: jugador(Colors.blue, 1, "Azul"),),
-                        Container(color: Color.fromRGBO(69, 90, 100,1) ,child:jugador(Colors.red, 2, "Rojo"),)
+                        Expanded(child: Container(color: Color.fromRGBO(69, 90, 100,1) ,child: jugador(Colors.blue, 1, "Azul"),),),
+                       Expanded(child:  Container(color: Color.fromRGBO(69, 90, 100,1) ,child:jugador(Colors.red, 2, "Rojo"),))
                       ],
                     ),
                   ),
@@ -53,11 +53,12 @@ class AppCarmeloUno extends StatelessWidget {
       children: [
         Expanded(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text.rich(
                 TextSpan(
                   text: "Jugador $numeroJugador ($color)",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17,color: Colors.white),
                 ),
               ),
               Icon(Icons.person, color: c, size: 30),
@@ -79,6 +80,7 @@ class AppCarmeloUno extends StatelessWidget {
   }
 }
 
+//Sé que no hace falta que sea Stateless, simplemente he creado otra clase porque estaba probando cosas mientras tocaba
 class FilasTabla extends StatelessWidget {
   const FilasTabla({super.key});
 
