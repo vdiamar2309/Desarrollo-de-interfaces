@@ -46,10 +46,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final shown = heroes
-        .where(
-          (h) =>
-              (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
-        )
+        .where( (h) => (_destination == 0 || _favorites.contains(h.id)) && _matches(h),)
         .toList();
     return Scaffold(
       appBar: AppBar(
@@ -70,6 +67,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
           ),
         ],
       ),
+
       body: SafeArea(
         child: Column(
           children: [
