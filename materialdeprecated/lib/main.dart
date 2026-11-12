@@ -2,7 +2,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 void main() {
-  runApp(CupertinoEjemplo());
+  runApp(const CupertinoEjemplo());
 }
 
 class CupertinoEjemplo extends StatelessWidget {
@@ -10,34 +10,21 @@ class CupertinoEjemplo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return buildCupertinoApp();
-  }
-
-  CupertinoApp buildCupertinoApp() {
     return const CupertinoApp(
-      debugShowCheckedModeBanner: false,
       theme: CupertinoThemeData(brightness: Brightness.light),
       home: CupertinoPageScaffold(
         navigationBar: CupertinoNavigationBar(
-          backgroundColor: Color.fromRGBO(255, 40, 0,1),
-          middle: Text("Coloreame", style: TextStyle(color: CupertinoColors.black),),
+          middle: Text(
+            "Coloreame",
+            style: TextStyle(
+              color: CupertinoColors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          backgroundColor: Color.fromRGBO(255, 40, 0, 1),
         ),
-        child: ScrollPrueba(),
+        child: Row()
       ),
     );
-  }
-}
-
-class ScrollPrueba extends StatefulWidget {
-  const ScrollPrueba({super.key});
-
-  @override
-  State<ScrollPrueba> createState() => _ScrollPruebaState();
-}
-
-class _ScrollPruebaState extends State<ScrollPrueba> {
-  @override
-  Widget build(BuildContext context) {
-    return Column(children: []);
   }
 }
