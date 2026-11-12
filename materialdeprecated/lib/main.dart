@@ -23,7 +23,7 @@ class CupertinoEjemplo extends StatelessWidget {
           ),
           backgroundColor: Color.fromRGBO(255, 40, 0, 1),
         ),
-        child: Row()
+        child: Row(),
       ),
     );
   }
