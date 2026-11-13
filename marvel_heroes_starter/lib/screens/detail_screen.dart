@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../model/hero_item.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/hero_stats.dart';
 
 // El detalle devuelve una intención; el catálogo es dueño de los favoritos.
 class DetailScreen extends StatelessWidget {
@@ -36,6 +37,7 @@ class DetailScreen extends StatelessWidget {
                         .textTheme
                         .bodyLarge,
                   ),
+                  SizedBox(height: 32,child: HeroStats(power: hero.power, intelligence: hero.intelligence),),
                   const SizedBox(height: 12),
                   // R1_DETAIL
                   const SizedBox(height: 12),
