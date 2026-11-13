@@ -19,7 +19,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   bool _matches(HeroItem hero) {
     // R2: filtrar por nombre, ignorando mayúsculas y espacios exteriores.
-    return _query.isEmpty || hero.name.isNotEmpty; // todavía no filtra
+    final query = _query.trim().toLowerCase();
+    return hero.name.trim().toLowerCase().contains(query);
   }
 
   Future<void> _changeFavorite(HeroItem hero) async {
@@ -45,12 +46,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final shown = heroes
-        .where(
-          (h) =>
-              (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
-        )
-        .toList();
+    //Esto lo itera y lo comprueba uno por uno en el caso de que sea true el matches se va a mostrar
+    //En el caso que esté vacio el buscador todos son true
+    List<HeroItem> shown = <HeroItem>[];
+    //EN EL ANTERIOR CASO PETABA AL ACTUALIZAR CONSTANTEMENTE EN CADA COMPROBACIÓN DEL .WHERE
+    //AHORA SE ASIGNA LA VARIABLE HEROES Y VA MÁS FLUIDO
+    if(_query.isNotEmpty){
+       shown = heroes
+          .where(
+            (h) =>
+        (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
+      )
+          .toList();
+    }
+    if(_query.isEmpty){
+      shown = heroes;
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('MarvelHeroes'),
@@ -86,6 +98,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
             ),
             Expanded(
+              //Aquí se comprueba si en el buscador está vacio
+              //SI estaá vacio va a devolver el texto de no resultados
               child: shown.isEmpty
                   ? Center(
                       child: Padding(
