@@ -28,3 +28,29 @@ class CupertinoEjemplo extends StatelessWidget {
     );
   }
 }
+
+class SingleChildScrollViewExample extends StatelessWidget {
+  const SingleChildScrollViewExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return
+       LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints viewportConstraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: viewportConstraints.maxHeight,
+              ),
+              child: Column(
+                mainAxisSize: .min,
+                mainAxisAlignment: .spaceAround,
+               children: [],
+              ),
+            ),
+          );
+        },
+      );
+  }
+}
+
