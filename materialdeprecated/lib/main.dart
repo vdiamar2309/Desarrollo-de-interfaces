@@ -76,7 +76,7 @@ class SingleChildScrollViewExample extends StatelessWidget {
           ),
           Container(
             // Another fixed-height child.
-            color: const Color(0xff5900ff),
+            color: const Color(0xffff00b2),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
