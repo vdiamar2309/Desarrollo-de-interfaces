@@ -24,11 +24,48 @@ class _CatalogScreenState extends State<CatalogScreen> {
   }
 
   Future<void> _changeFavorite(HeroItem hero) async {
-    // R4: añadir sin duplicados; antes de quitar, pedir confirmación.
+    // En el caso en el que no esté en favoritos actualizas el estado
+    if (!_favorites.contains(hero.id)) {
+      setState(() {
+        _favorites.add(hero.id);
+      });
+      // Recordatorio esto está puesto para que no salte el mensaje luego
+      return;
+    }
+
     final t = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(t.pending)));
+    //Un booleano que espera al dialogo que salte
+    var booleano = await showDialog<bool>(
+      //COntexto
+      context: context,
+      //Builder
+      builder: (dialogContext) => AlertDialog(
+        //El titulo
+        title: Text(t.confirmTitle),
+        //el mensaje que te pregunta si lo eliminarás o no
+        content: Text(t.confirmMessage),
+        actions: [
+          TextButton(
+            // En el momento que presione devuelve false
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(t.cancel),
+          ),
+          TextButton(
+            //Lo mismo pero al revés
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(t.remove),
+          ),
+        ],
+      ),
+    );
+
+    if (!booleano!) {
+      return;
+    } else {
+      setState(() {
+        _favorites.remove(hero.id);
+      });
+    }
   }
 
   Future<void> _open(HeroItem hero) async {
@@ -120,7 +157,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         if (constraints.maxWidth <= 16)
                           return const SizedBox.shrink();
                         // R5: una columna <600; dos >=600 píxeles lógicos.
-                        final columns = 1;
+                        final columns = constraints.maxWidth < 600 ? 1 : 2;
                         return SingleChildScrollView(
                           key: const ValueKey('catalog-scroll'),
                           padding: const EdgeInsets.all(8),
