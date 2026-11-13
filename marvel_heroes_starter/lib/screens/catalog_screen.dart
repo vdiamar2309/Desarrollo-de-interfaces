@@ -40,6 +40,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       ),
     );
     if (!mounted || changed != true) return;
+    await _changeFavorite(hero);
     // R3: aplicar la intención devuelta por el detalle.
   }
 
@@ -51,16 +52,18 @@ class _CatalogScreenState extends State<CatalogScreen> {
     List<HeroItem> shown = <HeroItem>[];
     //EN EL ANTERIOR CASO PETABA AL ACTUALIZAR CONSTANTEMENTE EN CADA COMPROBACIÓN DEL .WHERE
     //AHORA SE ASIGNA LA VARIABLE HEROES Y VA MÁS FLUIDO
-    if(_query.isNotEmpty){
-       shown = heroes
+    if (_query.isNotEmpty) {
+      shown = heroes
           .where(
             (h) =>
-        (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
-      )
+                (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
+          )
           .toList();
     }
-    if(_query.isEmpty){
-      shown = heroes;
+    if (_query.isEmpty) {
+      shown = heroes
+          .where((h) => (_destination == 0 || _favorites.contains(h.id)))
+          .toList();
     }
 
     return Scaffold(

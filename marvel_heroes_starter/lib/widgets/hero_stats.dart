@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:marvel_heroes/l10n/app_localizations.dart';
 
 class HeroStats extends StatelessWidget {
