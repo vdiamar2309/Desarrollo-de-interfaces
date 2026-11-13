@@ -17,7 +17,7 @@ class CupertinoEjemplo extends StatelessWidget {
           middle: Text(
             "Coloreame",
             style: TextStyle(
-              color: CupertinoColors.white,
+              color: Color(0xffffffff),
               fontWeight: FontWeight.bold,
             ),
           ),
