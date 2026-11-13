@@ -40,42 +40,36 @@ class SingleChildScrollViewExample extends StatelessWidget {
         mainAxisAlignment: .spaceAround,
         children: [
           Container(
-            // A fixed-height child.
             color: const Color(0xffcf0101),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
           ),
           Container(
-            // Another fixed-height child.
             color: const Color(0xff119a11),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
           ),
           Container(
-            // Another fixed-height child.
             color: const Color(0xffaa119c),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
           ),
           Container(
-            // A fixed-height child.
             color: const Color(0xffeeee00),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
           ),
           Container(
-            // Another fixed-height child.
             color: const Color(0xffd60000),
             height: 200.0,
             alignment: .center,
             child: const Text('Color'),
           ),
           Container(
-            // Another fixed-height child.
             color: const Color(0xffff00b2),
             height: 200.0,
             alignment: .center,
