@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'data/favorites_database.dart';
 import 'data/hero_api_service.dart';
 import 'data/hero_repository.dart';
@@ -10,14 +11,20 @@ void main() => runApp(const MarvelHeroesApp());
 
 class MarvelHeroesApp extends StatefulWidget {
   const MarvelHeroesApp({super.key, this.locale});
+
   final Locale? locale;
+
   @override
   State<MarvelHeroesApp> createState() => _MarvelHeroesAppState();
 }
 
 class _MarvelHeroesAppState extends State<MarvelHeroesApp> {
-  late final HeroRepository repository = HeroRepository(FavoritesDatabase(), HeroApiService());
-  late final HeroesController controller = HeroesController(repository)..loadFavorites();
+  late final HeroRepository repository = HeroRepository(
+    FavoritesDatabase(),
+    HeroApiService(),
+  );
+  late final HeroesController controller = HeroesController(repository)
+    ..loadFavorites();
 
   @override
   void dispose() {
@@ -28,13 +35,16 @@ class _MarvelHeroesAppState extends State<MarvelHeroesApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'MarvelHeroes UD3', debugShowCheckedModeBanner: false,
+    title: 'MarvelHeroes UD3',
+    debugShowCheckedModeBanner: false,
     locale: widget.locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    theme: ThemeData(useMaterial3: true,
+    theme: ThemeData(
+      useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff33458f)),
-      scaffoldBackgroundColor: const Color(0xfff5f6fa)),
+      scaffoldBackgroundColor: const Color(0xfff5f6fa),
+    ),
     home: CatalogScreen(controller: controller),
   );
 }

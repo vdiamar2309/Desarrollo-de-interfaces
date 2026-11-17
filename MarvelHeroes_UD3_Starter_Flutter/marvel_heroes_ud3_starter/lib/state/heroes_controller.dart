@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
+
 import '../data/hero_repository.dart';
 import '../model/hero_extra.dart';
 
 class HeroesController extends ChangeNotifier {
   HeroesController(this.repository);
+
   final HeroRepository repository;
 
   Set<String> favorites = {};

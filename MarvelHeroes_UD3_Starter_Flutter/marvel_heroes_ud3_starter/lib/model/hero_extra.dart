@@ -1,5 +1,9 @@
 class HeroExtra {
-  const HeroExtra({required this.heroId, required this.team, required this.extraInfo});
+  const HeroExtra({
+    required this.heroId,
+    required this.team,
+    required this.extraInfo,
+  });
 
   final String heroId;
   final String team;

@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:sensors_plus/sensors_plus.dart';
+
 import '../model/hero_item.dart';
 
 class MotionPicker {

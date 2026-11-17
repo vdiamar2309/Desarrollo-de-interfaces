@@ -6,6 +6,7 @@ part 'favorites_database.g.dart';
 // La tabla y el archivo generado se entregan preparados en el starter.
 class FavoriteHeroes extends Table {
   TextColumn get heroId => text()();
+
   @override
   Set<Column> get primaryKey => {heroId};
 }
@@ -13,7 +14,7 @@ class FavoriteHeroes extends Table {
 @DriftDatabase(tables: [FavoriteHeroes])
 class FavoritesDatabase extends _$FavoritesDatabase {
   FavoritesDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'marvel_heroes_ud3'));
+    : super(executor ?? driftDatabase(name: 'marvel_heroes_ud3'));
 
   @override
   int get schemaVersion => 1;
@@ -28,5 +29,4 @@ class FavoritesDatabase extends _$FavoritesDatabase {
   Future<void> removeId(String id) async {
     // RETO UD3 A1: borrar solo este heroId.
   }
-
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:http/http.dart' as http;
 
 /// Receptor simple, preparado por el docente; activo solo al abrir la pantalla.
@@ -33,10 +34,16 @@ class PeerService {
         await request.response.close();
       }
     });
-    final interfaces = await NetworkInterface.list(type: InternetAddressType.IPv4);
-    final addresses = interfaces.expand((item) => item.addresses)
-        .where((address) => !address.isLoopback).map((address) => address.address);
-    return addresses.isEmpty ? 'IP no detectada; consultar Wi-Fi' : addresses.join(' / ');
+    final interfaces = await NetworkInterface.list(
+      type: InternetAddressType.IPv4,
+    );
+    final addresses = interfaces
+        .expand((item) => item.addresses)
+        .where((address) => !address.isLoopback)
+        .map((address) => address.address);
+    return addresses.isEmpty
+        ? 'IP no detectada; consultar Wi-Fi'
+        : addresses.join(' / ');
   }
 
   // RETO UD3 A3: enviar JSON a la IPv4 de B y comprobar respuesta.
