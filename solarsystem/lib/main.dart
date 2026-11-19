@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-void main(){
+void main() {
+
   runApp(SolarSystem());
 }
+
 class SolarSystem extends StatelessWidget {
-  const new({super.key});
+  const SolarSystem({super.key});
+
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       home: Scaffold(
         body: null,
       ),
