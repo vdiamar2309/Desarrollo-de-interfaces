@@ -10,17 +10,18 @@ class MarvelHeroesApp extends StatelessWidget {
   final Locale? locale;
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'MarvelHeroes UD2',
-    debugShowCheckedModeBanner: false,
-    locale: locale,
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff33458f)),
-      scaffoldBackgroundColor: const Color(0xfff5f6fa),
-    ),
-    home: const CatalogScreen(),
-  );
+  Widget build(BuildContext context) =>
+      MaterialApp(
+        title: 'MarvelHeroes UD2',
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff33458f)),
+          scaffoldBackgroundColor: const Color(0xfff5f6fa),
+        ),
+        home: const CatalogScreen(),
+      );
 }

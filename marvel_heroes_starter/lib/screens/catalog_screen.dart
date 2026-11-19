@@ -19,15 +19,53 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
   bool _matches(HeroItem hero) {
     // R2: filtrar por nombre, ignorando mayúsculas y espacios exteriores.
-    return _query.isEmpty || hero.name.isNotEmpty; // todavía no filtra
+    final query = _query.trim().toLowerCase();
+    return hero.name.trim().toLowerCase().contains(query);
   }
 
   Future<void> _changeFavorite(HeroItem hero) async {
-    // R4: añadir sin duplicados; antes de quitar, pedir confirmación.
+    // En el caso en el que no esté en favoritos actualizas el estado
+    if (!_favorites.contains(hero.id)) {
+      setState(() {
+        _favorites.add(hero.id);
+      });
+      // Recordatorio esto está puesto para que no salte el mensaje luego
+      return;
+    }
+
     final t = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(t.pending)));
+    //Un booleano que espera al dialogo que salte
+    var booleano = await showDialog<bool>(
+      //COntexto
+      context: context,
+      //Builder
+      builder: (dialogContext) => AlertDialog(
+        //El titulo
+        title: Text(t.confirmTitle),
+        //el mensaje que te pregunta si lo eliminarás o no
+        content: Text(t.confirmMessage),
+        actions: [
+          TextButton(
+            // En el momento que presione devuelve false
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(t.cancel),
+          ),
+          TextButton(
+            //Lo mismo pero al revés
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(t.remove),
+          ),
+        ],
+      ),
+    );
+
+    if (!booleano!) {
+      return;
+    } else {
+      setState(() {
+        _favorites.remove(hero.id);
+      });
+    }
   }
 
   Future<void> _open(HeroItem hero) async {
@@ -39,15 +77,32 @@ class _CatalogScreenState extends State<CatalogScreen> {
       ),
     );
     if (!mounted || changed != true) return;
+    await _changeFavorite(hero);
     // R3: aplicar la intención devuelta por el detalle.
   }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final shown = heroes
-        .where( (h) => (_destination == 0 || _favorites.contains(h.id)) && _matches(h),)
-        .toList();
+    //Esto lo itera y lo comprueba uno por uno en el caso de que sea true el matches se va a mostrar
+    //En el caso que esté vacio el buscador todos son true
+    List<HeroItem> shown = <HeroItem>[];
+    //EN EL ANTERIOR CASO PETABA AL ACTUALIZAR CONSTANTEMENTE EN CADA COMPROBACIÓN DEL .WHERE
+    //AHORA SE ASIGNA LA VARIABLE HEROES Y VA MÁS FLUIDO
+    if (_query.isNotEmpty) {
+      shown = heroes
+          .where(
+            (h) =>
+        (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
+      )
+          .toList();
+    }
+    if (_query.isEmpty) {
+      shown = heroes
+          .where((h) => (_destination == 0 || _favorites.contains(h.id)))
+          .toList();
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('MarvelHeroes'),
@@ -67,7 +122,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
           ),
         ],
       ),
-
       body: SafeArea(
         child: Column(
           children: [
@@ -84,44 +138,46 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ),
             ),
             Expanded(
+              //Aquí se comprueba si en el buscador está vacio
+              //SI estaá vacio va a devolver el texto de no resultados
               child: shown.isEmpty
                   ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          _destination == 1 && _favorites.isEmpty
-                              ? t.noFavorites
-                              : t.noResults,
-                        ),
-                      ),
-                    )
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    _destination == 1 && _favorites.isEmpty
+                        ? t.noFavorites
+                        : t.noResults,
+                  ),
+                ),
+              )
                   : LayoutBuilder(
-                      builder: (context, constraints) {
-                        // Android puede anunciar ancho cero durante el primer fotograma.
-                        if (constraints.maxWidth <= 16)
-                          return const SizedBox.shrink();
-                        // R5: una columna <600; dos >=600 píxeles lógicos.
-                        final columns = 1;
-                        return SingleChildScrollView(
-                          key: const ValueKey('catalog-scroll'),
-                          padding: const EdgeInsets.all(8),
-                          child: Wrap(
-                            children: [
-                              for (final hero in shown)
-                                SizedBox(
-                                  width: (constraints.maxWidth - 16) / columns,
-                                  child: HeroCard(
-                                    hero: hero,
-                                    favorite: _favorites.contains(hero.id),
-                                    onOpen: () => _open(hero),
-                                    onFavorite: () => _changeFavorite(hero),
-                                  ),
-                                ),
-                            ],
+                builder: (context, constraints) {
+                  // Android puede anunciar ancho cero durante el primer fotograma.
+                  if (constraints.maxWidth <= 16)
+                    return const SizedBox.shrink();
+                  // R5: una columna <600; dos >=600 píxeles lógicos.
+                  final columns = constraints.maxWidth < 600 ? 1 : 2;
+                  return SingleChildScrollView(
+                    key: const ValueKey('catalog-scroll'),
+                    padding: const EdgeInsets.all(8),
+                    child: Wrap(
+                      children: [
+                        for (final hero in shown)
+                          SizedBox(
+                            width: (constraints.maxWidth - 16) / columns,
+                            child: HeroCard(
+                              hero: hero,
+                              favorite: _favorites.contains(hero.id),
+                              onOpen: () => _open(hero),
+                              onFavorite: () => _changeFavorite(hero),
+                            ),
                           ),
-                        );
-                      },
+                      ],
                     ),
+                  );
+                },
+              ),
             ),
           ],
         ),

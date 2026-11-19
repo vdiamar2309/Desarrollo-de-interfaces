@@ -1,11 +1,6 @@
 class HeroItem {
-  const HeroItem(
-    this.id,
-    this.name,
-    this.power,
-    this.intelligence,
-    this.description,
-  );
+  const HeroItem(this.id, this.name, this.power, this.intelligence,
+      this.description);
 
   final String id;
   final String name;
