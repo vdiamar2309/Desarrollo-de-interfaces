@@ -35,16 +35,9 @@ class SolarSystem extends StatelessWidget {
                       children: [
                         Text(planetas[index].nombrePlaneta),
                         const SizedBox(height: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: Colors.red,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            planetas[index].tamanio,
-                            style: const TextStyle(color: Colors.white),
-                          ),
+                        Text(
+                          planetas[index].tamanio,
+                          style: const TextStyle(color: Colors.white),
                         ),
                       ],
                     ),
