@@ -1,19 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:solarsystem/Planeta.dart';
 
 void main() {
-
-  runApp(SolarSystem());
+  runApp(const SolarSystem());
 }
 
 class SolarSystem extends StatelessWidget {
   const SolarSystem({super.key});
 
-
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
-        body: null,
+        body: ListView.separated(
+          itemCount: planetas.length, itemBuilder: (BuildContext context, int index) {  }, separatorBuilder: (BuildContext context, int index) {  },
+
+        ),
       ),
     );
   }
