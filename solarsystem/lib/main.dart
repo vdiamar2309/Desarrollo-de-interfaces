@@ -37,7 +37,6 @@ class SolarSystem extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           planetas[index].tamanio,
-                          style: const TextStyle(color: Colors.white),
                         ),
                       ],
                     ),
