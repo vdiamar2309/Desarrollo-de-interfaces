@@ -32,15 +32,12 @@ class SolarSystem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Expanded(
-                    flex: 1,
-                    child: Column(
+                     Column(
                       children: [
                         Row(children: [Text(planetas[index].nombrePlaneta)]),
                         Row(children: [Container(color: Colors.red,child: Text(planetas[index].tamanio),)]),
                       ],
                     ),
-                  ),
                 ],
               ),
             );
