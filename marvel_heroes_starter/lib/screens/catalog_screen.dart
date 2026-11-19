@@ -93,8 +93,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
       shown = heroes
           .where(
             (h) =>
-                (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
-          )
+        (_destination == 0 || _favorites.contains(h.id)) && _matches(h),
+      )
           .toList();
     }
     if (_query.isEmpty) {
@@ -142,42 +142,42 @@ class _CatalogScreenState extends State<CatalogScreen> {
               //SI estaá vacio va a devolver el texto de no resultados
               child: shown.isEmpty
                   ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          _destination == 1 && _favorites.isEmpty
-                              ? t.noFavorites
-                              : t.noResults,
-                        ),
-                      ),
-                    )
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    _destination == 1 && _favorites.isEmpty
+                        ? t.noFavorites
+                        : t.noResults,
+                  ),
+                ),
+              )
                   : LayoutBuilder(
-                      builder: (context, constraints) {
-                        // Android puede anunciar ancho cero durante el primer fotograma.
-                        if (constraints.maxWidth <= 16)
-                          return const SizedBox.shrink();
-                        // R5: una columna <600; dos >=600 píxeles lógicos.
-                        final columns = constraints.maxWidth < 600 ? 1 : 2;
-                        return SingleChildScrollView(
-                          key: const ValueKey('catalog-scroll'),
-                          padding: const EdgeInsets.all(8),
-                          child: Wrap(
-                            children: [
-                              for (final hero in shown)
-                                SizedBox(
-                                  width: (constraints.maxWidth - 16) / columns,
-                                  child: HeroCard(
-                                    hero: hero,
-                                    favorite: _favorites.contains(hero.id),
-                                    onOpen: () => _open(hero),
-                                    onFavorite: () => _changeFavorite(hero),
-                                  ),
-                                ),
-                            ],
+                builder: (context, constraints) {
+                  // Android puede anunciar ancho cero durante el primer fotograma.
+                  if (constraints.maxWidth <= 16)
+                    return const SizedBox.shrink();
+                  // R5: una columna <600; dos >=600 píxeles lógicos.
+                  final columns = constraints.maxWidth < 600 ? 1 : 2;
+                  return SingleChildScrollView(
+                    key: const ValueKey('catalog-scroll'),
+                    padding: const EdgeInsets.all(8),
+                    child: Wrap(
+                      children: [
+                        for (final hero in shown)
+                          SizedBox(
+                            width: (constraints.maxWidth - 16) / columns,
+                            child: HeroCard(
+                              hero: hero,
+                              favorite: _favorites.contains(hero.id),
+                              onOpen: () => _open(hero),
+                              onFavorite: () => _changeFavorite(hero),
+                            ),
                           ),
-                        );
-                      },
+                      ],
                     ),
+                  );
+                },
+              ),
             ),
           ],
         ),
