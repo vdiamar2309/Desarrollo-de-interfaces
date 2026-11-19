@@ -16,28 +16,39 @@ class SolarSystem extends StatelessWidget {
           itemCount: planetas.length,
           itemBuilder: (BuildContext context, int index) {
             return SizedBox(
-              height: 60,
+              height: 70,
               child: Row(
-                spacing: 10,
                 children: [
-                  Column(
-                    children: [
-                      SizedBox(
-                        height: 60,
-                        width: 60,
-                        child: Image.network(
-                          planetas[index].imagen,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ],
+                  SizedBox(
+                    width: 60,
+                    height: 60,
+                    child: Image.network(
+                      planetas[index].imagen,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                     Column(
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(children: [Text(planetas[index].nombrePlaneta)]),
-                        Row(children: [Container(color: Colors.red,child: Text(planetas[index].tamanio),)]),
+                        Text(planetas[index].nombrePlaneta),
+                        const SizedBox(height: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            planetas[index].tamanio,
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
                       ],
                     ),
+                  ),
                 ],
               ),
             );
