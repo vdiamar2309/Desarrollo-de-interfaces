@@ -41,6 +41,7 @@ class SolarSystem extends StatelessWidget {
                         ],
                       ),
                     ),
+                    Icon(Icons.arrow_right),
                   ],
                 ),
               );
