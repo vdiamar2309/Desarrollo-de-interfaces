@@ -9,14 +9,14 @@ class SolarSystem extends StatelessWidget {
   const SolarSystem({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        body: ListView.separated(
-          itemCount: planetas.length, itemBuilder: (BuildContext context, int index) {  }, separatorBuilder: (BuildContext context, int index) {  },
-
-        ),
-      ),
-    );
-  }
+   Widget build(BuildContext context) {
+     return MaterialApp(
+       home: Scaffold(
+         body: ListView.separated(
+           itemCount: planetas.length,
+           itemBuilder: (BuildContext context, int index) {},
+           separatorBuilder: (BuildContext context, int index) {},
+         ),
+       ),
+                                                                    );}
 }
