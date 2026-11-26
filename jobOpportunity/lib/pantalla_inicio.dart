@@ -1,6 +1,5 @@
 // ignore: depend_on_referenced_packages
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class pantalla_inicio extends StatefulWidget {
@@ -41,7 +40,7 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                           //
                           TextField(
                             controller: miControlador,
-
+                            cursorWidth: 2,
                           )
                           //
                         ],
