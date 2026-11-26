@@ -25,7 +25,8 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
           ),
 
               //Mete aquí el formulario
-               Container(
+              Center(
+                child: Container(
                   color: CupertinoColors.destructiveRed,
                   width: 300,
                   height: 300,
@@ -35,6 +36,7 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                         //
                         children: [
                           //
+
                           //
                         ],
                         //
@@ -42,7 +44,7 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                     ],
                   ),
                 ),
-
+              ),
             ],
       ),
     );
