@@ -11,6 +11,24 @@ class pantalla_inicio extends StatefulWidget {
 class _pantalla_inicioState extends State<pantalla_inicio> {
   @override
   Widget build(BuildContext context) {
-    return const Row();
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Column(
+          children: [
+            Container(
+              padding: EdgeInsets.all(10),
+              height: 240,
+              width: 240,
+              child: Image.network(
+                "https://docs.flutter.dev/assets/images/dash/early-dash-sketches3.jpg",
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+        ),
+
+      ],
+    );
   }
 }
