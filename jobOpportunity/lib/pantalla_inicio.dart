@@ -25,9 +25,14 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                 fit: BoxFit.cover,
               ),
             ),
+            Row(
+              children: [
+                //Mete aquí el formulario
+                Container(color: CupertinoColors.destructiveRed, width: 300,height: 300,)
+              ],
+            )
           ],
         ),
-
       ],
     );
   }
