@@ -1,5 +1,7 @@
 // ignore: depend_on_referenced_packages
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class pantalla_inicio extends StatefulWidget {
   const pantalla_inicio({super.key});
@@ -9,6 +11,7 @@ class pantalla_inicio extends StatefulWidget {
 }
 
 class _pantalla_inicioState extends State<pantalla_inicio> {
+  final miControlador = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -36,7 +39,10 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                         //
                         children: [
                           //
+                          TextField(
+                            controller: miControlador,
 
+                          )
                           //
                         ],
                         //
