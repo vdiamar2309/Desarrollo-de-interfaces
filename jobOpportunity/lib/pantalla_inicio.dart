@@ -10,7 +10,7 @@ class pantalla_inicio extends StatefulWidget {
 
 class _pantalla_inicioState extends State<pantalla_inicio> {
   final miControlador = TextEditingController();
-  final miControlador2 = TextEditingController();
+  final controladorUsuario = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -26,26 +26,17 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
               fit: BoxFit.cover,
             ),
           ),
-          Center(
+          Padding(
+            padding: const EdgeInsetsGeometry.symmetric(horizontal: 28),
             child: CupertinoFormSection.insetGrouped(
               children: [
+                Text('Usuario', maxLines: 1, overflow: TextOverflow.ellipsis),
                 CupertinoTextFormFieldRow(
-                  controller: miControlador,
-                  prefix: const Text('Usuario  '),
+                  controller: controladorUsuario,
+                  prefix: const Text(''),
                   placeholder: "Usuario",
                   validator: (String? value) {
-                    return (value == null)
-                        ? "Usuario es un parámetro obligatorio"
-                        : null;
-                  },
-                ),
-                CupertinoTextFormFieldRow(
-                  controller: miControlador2,
-                  prefix: const Text('Contraseña  '),
-                  placeholder: "Contraseña",
-                  validator: (String? value) {
-                    return (value == null)
-                        ? "Introduce la contraseña" : null;
+                    return (value == null) ? "Introduce la contraseña" : null;
                   },
                 ),
               ],
