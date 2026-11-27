@@ -30,25 +30,32 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
           Center(
             child: SizedBox(
               width: 500,
-              child: CupertinoFormSection.insetGrouped(
-                children: [
-                  CupertinoTextFormFieldRow(
-                    controller: controlador_usuario,
-                    prefix: const Text('Usuario  '),
-                    placeholder: "Usuario",
-                    validator: (String? value) {
-                      return value==null||value.isEmpty ? "Introduce el usuario" : null;
-                    },
-                  ),
-                  CupertinoTextFormFieldRow(
-                    controller: controlador_contrasenia,
-                    prefix: const Text('Contraseña  '),
-                    placeholder: "Contraseña",
-                    validator: (String? value) {
-                      return value==null||value.isEmpty ? "Introduce la contraseña" : null;
-                    },
-                  ),
-                ],
+              child: Form(
+                key: _formKey,
+                child: CupertinoFormSection.insetGrouped(
+                  children: [
+                    CupertinoTextFormFieldRow(
+                      controller: controlador_usuario,
+                      prefix: const Text('Usuario  '),
+                      placeholder: "Usuario",
+                      validator: (String? value) {
+                        return value == null || value.isEmpty
+                            ? "Introduce el usuario"
+                            : null;
+                      },
+                    ),
+                    CupertinoTextFormFieldRow(
+                      controller: controlador_contrasenia,
+                      prefix: const Text('Contraseña  '),
+                      placeholder: "Contraseña",
+                      validator: (String? value) {
+                        return value == null || value.isEmpty
+                            ? "Introduce la contraseña"
+                            : null;
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
