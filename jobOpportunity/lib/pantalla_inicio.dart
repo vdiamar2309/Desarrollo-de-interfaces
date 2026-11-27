@@ -26,8 +26,6 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
               fit: BoxFit.cover,
             ),
           ),
-
-          //Mete aquí el formulario
           Center(
             child: CupertinoFormSection.insetGrouped(
               children: [
@@ -46,7 +44,8 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                   prefix: const Text('Contraseña  '),
                   placeholder: "Contraseña",
                   validator: (String? value) {
-                    return (value == null) ? "Introduce la contraseña" : null;
+                    return (value == null)
+                        ? "Introduce la contraseña" : null;
                   },
                 ),
               ],
