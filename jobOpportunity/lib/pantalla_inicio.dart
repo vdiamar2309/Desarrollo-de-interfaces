@@ -26,28 +26,30 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
               fit: BoxFit.cover,
             ),
           ),
-          Padding(
-            padding: const EdgeInsetsGeometry.symmetric(horizontal: 28),
-            child: CupertinoFormSection.insetGrouped(
-              children: [
-                Text('Usuario', maxLines: 1, overflow: TextOverflow.ellipsis),
-                CupertinoTextFormFieldRow(
-                  controller: controlador_usuario,
-                  prefix: const Text(''),
-                  placeholder: "Usuario",
-                  validator: (String? value) {
-                    return (value == null) ? "Introduce la contraseña" : null;
-                  },
-                ), Text('Contraseña', overflow: TextOverflow.ellipsis),
-                CupertinoTextFormFieldRow(
-                  controller: controlador_contrasenia,
-                  prefix: const Text(''),
-                  placeholder: "Contraseña",
-                  validator: (String? value) {
-                    return (value == null) ? "Introduce la contraseña" : null;
-                  },
-                ),
-              ],
+          Center(
+            child: SizedBox(
+              width: 500,
+              child: CupertinoFormSection.insetGrouped(
+                children: [
+                  Text('Usuario', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  CupertinoTextFormFieldRow(
+                    controller: controlador_usuario,
+                    prefix: const Text(''),
+                    placeholder: "Usuario",
+                    validator: (String? value) {
+                      return (value == null) ? "Introduce la contraseña" : null;
+                    },
+                  ), Text('Contraseña', overflow: TextOverflow.ellipsis),
+                  CupertinoTextFormFieldRow(
+                    controller: controlador_contrasenia,
+                    prefix: const Text(''),
+                    placeholder: "Contraseña",
+                    validator: (String? value) {
+                      return (value == null) ? "Introduce la contraseña" : null;
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ],
