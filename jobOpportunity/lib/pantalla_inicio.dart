@@ -1,6 +1,5 @@
 // ignore: depend_on_referenced_packages
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:material_ui/material_ui.dart';
 
 class pantalla_inicio extends StatefulWidget {
   const pantalla_inicio({super.key});
@@ -11,6 +10,8 @@ class pantalla_inicio extends StatefulWidget {
 
 class _pantalla_inicioState extends State<pantalla_inicio> {
   final miControlador = TextEditingController();
+  final miControlador2 = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -26,31 +27,32 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
             ),
           ),
 
-              //Mete aquí el formulario
-              Center(
-                child: Container(
-                  color: CupertinoColors.destructiveRed,
-                  width: 300,
-                  height: 300,
-                  child: Column(
-                    children: [
-                      Row(
-                        //
-                        children: [
-                          //
-                          TextField(
-                            controller: miControlador,
-                            cursorWidth: 2,
-                          )
-                          //
-                        ],
-                        //
-                      ),
-                    ],
-                  ),
+          //Mete aquí el formulario
+          Center(
+            child: CupertinoFormSection.insetGrouped(
+              children: [
+                CupertinoTextFormFieldRow(
+                  controller: miControlador,
+                  prefix: const Text('Usuario  '),
+                  placeholder: "Usuario",
+                  validator: (String? value) {
+                    return (value == null)
+                        ? "Usuario es un parámetro obligatorio"
+                        : null;
+                  },
                 ),
-              ),
-            ],
+                CupertinoTextFormFieldRow(
+                  controller: miControlador2,
+                  prefix: const Text('Contraseña  '),
+                  placeholder: "Contraseña",
+                  validator: (String? value) {
+                    return (value == null) ? "Introduce la contraseña" : null;
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
