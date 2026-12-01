@@ -1,5 +1,7 @@
 // ignore: depend_on_referenced_packages
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/material.dart';
+import 'package:jobopportunity/pantalla_formularios.dart';
 
 class pantalla_inicio extends StatefulWidget {
   const pantalla_inicio({super.key});
@@ -52,8 +54,9 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                         return value == null || value.isEmpty
                             ? "Introduce la contraseña"
                             : null;
-                      },
+                      }
                     ),
+                    CupertinoButton.filled(onPressed: () { Navigator.push(context, CupertinoPageRoute(builder: (context)=> pantalla_formularios()));}, child: Text("Entrar"),)
                   ],
                 ),
               ),
