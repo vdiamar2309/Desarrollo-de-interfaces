@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:marvel_heroes/widgets/hero_stats.dart';
 import '../model/hero_item.dart';
 import '../l10n/app_localizations.dart';
 
@@ -42,6 +43,16 @@ class HeroCard extends StatelessWidget {
             ),
           ),
           // R1_WIDGET
+          //
+          Padding(padding: .symmetric(horizontal: 8),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                HeroStats(power: hero.power, intelligence: hero.intelligence ,)
+              ],
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Wrap(
