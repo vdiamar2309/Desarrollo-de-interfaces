@@ -39,25 +39,28 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                       prefix: const Text('Usuario  '),
                       placeholder: "Usuario",
                       validator: (String? value) {
-                        return value == null || value.isEmpty
-                            ? "Introduce el usuario"
-                            : null;
+                        return value == null ? "Devuelve un usuario" : null;
                       },
                     ),
                     CupertinoTextFormFieldRow(
+                      obscureText: true,
                       controller: controlador_contrasenia,
                       prefix: const Text('Contraseña  '),
                       placeholder: "Contraseña",
                       validator: (String? value) {
-                        return value == null || value.isEmpty
-                            ? "Introduce la contraseña"
-                            : null;
+                        return value == null ? "Introduce una contaseña" : null;
                       },
                     ),
                   ],
                 ),
               ),
             ),
+          ),
+          CupertinoButton.filled(
+            child: const Text("Entrar"),
+            onPressed: () {
+              if (_formKey.currentState!.validate()) {}
+            },
           ),
         ],
       ),
