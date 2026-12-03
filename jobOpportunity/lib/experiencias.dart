@@ -1,7 +1,6 @@
-class experiencia{
-
+class experiencia {
   String nombre;
   bool tienesExperiencia;
 
-  experiencia({required this.nombre, this.tienesExperiencia=false});
+  experiencia({required this.nombre, this.tienesExperiencia = false});
 }

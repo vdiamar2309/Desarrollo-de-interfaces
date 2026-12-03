@@ -1,10 +1,7 @@
-import 'dart:math';
-
 import 'package:cupertino_range_slider_improved/cupertino_range_slider.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:jobopportunity/experiencias.dart';
 import 'package:jobopportunity/trabajo_encontrado.dart';
-import 'package:material_ui/material_ui.dart';
 
 class busca_trabajo extends StatefulWidget {
   const new({super.key});
@@ -97,7 +94,6 @@ class _busca_trabajoState extends State<busca_trabajo> {
           Center(child: Text("Salary")),
           Row(
             children: [
-
               Expanded(
                 child: CupertinoRangeSlider(
                   minValue: _minValue,
@@ -121,13 +117,19 @@ class _busca_trabajoState extends State<busca_trabajo> {
           CupertinoButton.filled(
             child: const Text("Entrar"),
             onPressed: () {
-                Navigator.push(
-                  context,
-                  CupertinoPageRoute(
-                    builder: (context) => trabajo_encontrado(trabajo: _datos,isRemoto: _esRemoto,experiencias: _experienciasDisponibles, min_salario: _minValue, max_salario: _maxValue,),
+              Navigator.push(
+                context,
+                CupertinoPageRoute(
+                  builder: (context) => trabajo_encontrado(
+                    trabajo: job_controlador.text,
+                    isRemoto: _esRemoto,
+                    experiencias: _experienciasDisponibles,
+                    min_salario: _minValue,
+                    max_salario: _maxValue,
                   ),
-                );
-              }
+                ),
+              );
+            },
           ),
         ],
       ),
