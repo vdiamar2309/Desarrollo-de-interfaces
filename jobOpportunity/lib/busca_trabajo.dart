@@ -32,7 +32,10 @@ class _busca_trabajoState extends State<busca_trabajo> {
               ),
               Row(
                 children: [
-                  Text("Remoto"),
+                  Expanded(flex: 3, child: Padding(
+                    padding: const EdgeInsets.only(left: 30),
+                    child: Text("Remoto"),
+                  )),
                   CupertinoSwitch(
                     value: esRemoto,
                     onChanged: (bool value) {
