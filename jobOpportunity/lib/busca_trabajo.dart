@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:jobopportunity/experiencias.dart';
 
 class busca_trabajo extends StatefulWidget {
   const new({super.key});
@@ -11,8 +12,12 @@ final job_controlador = TextEditingController();
 
 class _busca_trabajoState extends State<busca_trabajo> {
   String _datos = "";
-  bool esRemoto = false;
-
+  bool _esRemoto = false;
+  List<experiencia> _experienciasDisponibles = [
+    experiencia(nombre: "Flutter"),
+    experiencia(nombre: "Android"),
+    experiencia(nombre: "IOS"),
+  ];
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -32,21 +37,55 @@ class _busca_trabajoState extends State<busca_trabajo> {
               ),
               Row(
                 children: [
-                  Expanded(flex: 3, child: Padding(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Text("Remoto"),
-                  )),
+                  Expanded(
+                    flex: 3,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 30),
+                      child: Text("Remoto"),
+                    ),
+                  ),
                   CupertinoSwitch(
-                    value: esRemoto,
+                    value: _esRemoto,
                     onChanged: (bool value) {
                       setState(() {
-                        esRemoto = value;
+                        _esRemoto = value;
                       });
                     },
                   ),
                 ],
               ),
             ],
+          ),
+          Center(
+            child: Text("Coding experience in"),
+          ),
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: _experienciasDisponibles.length,
+            itemBuilder: (BuildContext context, int index) {
+              return Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 40),
+                      child: Text(_experienciasDisponibles[index].nombre),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 40),
+                    child: CupertinoCheckbox(
+                      value: _experienciasDisponibles[index].tienesExperiencia,
+                      onChanged: (value) {
+                        setState(() {
+                        _experienciasDisponibles[index].tienesExperiencia=value!;
+                        });
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
