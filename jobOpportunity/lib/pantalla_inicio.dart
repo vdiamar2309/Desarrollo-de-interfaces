@@ -1,7 +1,6 @@
 // ignore: depend_on_referenced_packages
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/material.dart';
-import 'package:jobopportunity/pantalla_formularios.dart';
+import 'package:jobopportunity/busca_trabajo.dart';
 
 class pantalla_inicio extends StatefulWidget {
   const pantalla_inicio({super.key});
@@ -41,7 +40,9 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                       prefix: const Text('Usuario  '),
                       placeholder: "Usuario",
                       validator: (String? value) {
-                        return value == null ? "Introduce un usuario" : null;
+                        return (value == null || value.trim().isEmpty)
+                            ? "Introduce un usuario"
+                            : null;
                       },
                     ),
                     CupertinoTextFormFieldRow(
@@ -50,21 +51,28 @@ class _pantalla_inicioState extends State<pantalla_inicio> {
                       prefix: const Text('Contraseña  '),
                       placeholder: "Contraseña",
                       validator: (String? value) {
-                        return value == null ? "Introduce una contaseña" : null;
+                        return (value == null || value.trim().isEmpty)
+                            ? "Introduce una Contraseña"
+                            : null;
+                      },
+                    ),
+                    CupertinoButton.filled(
+                      child: const Text("Entrar"),
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.push(
+                            context,
+                            CupertinoPageRoute(
+                              builder: (context) => busca_trabajo(),
+                            ),
+                          );
+                        }
                       },
                     ),
                   ],
                 ),
               ),
             ),
-          ),
-          CupertinoButton.filled(
-            child: const Text("Entrar"),
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                Navigator.push(context, CupertinoPageRoute(builder: (context)=> pantalla_formularios()));
-              }
-            },
           ),
         ],
       ),

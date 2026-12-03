@@ -10,6 +10,9 @@ class busca_trabajo extends StatefulWidget {
 final job_controlador = TextEditingController();
 
 class _busca_trabajoState extends State<busca_trabajo> {
+  String _datos = "";
+  bool esRemoto = false;
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -25,6 +28,20 @@ class _busca_trabajoState extends State<busca_trabajo> {
                   return value == null ? "Trabajo obligatorio" : null;
                 },
                 autovalidateMode: .always,
+                onSaved: (newValue) => _datos = newValue!,
+              ),
+              Row(
+                children: [
+                  Text("Remoto"),
+                  CupertinoSwitch(
+                    value: esRemoto,
+                    onChanged: (bool value) {
+                      setState(() {
+                        esRemoto = value;
+                      });
+                    },
+                  ),
+                ],
               ),
             ],
           ),
