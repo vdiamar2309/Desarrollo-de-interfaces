@@ -1,5 +1,10 @@
+import 'dart:math';
+
+import 'package:cupertino_range_slider_improved/cupertino_range_slider.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:jobopportunity/experiencias.dart';
+import 'package:jobopportunity/trabajo_encontrado.dart';
+import 'package:material_ui/material_ui.dart';
 
 class busca_trabajo extends StatefulWidget {
   const new({super.key});
@@ -13,11 +18,14 @@ final job_controlador = TextEditingController();
 class _busca_trabajoState extends State<busca_trabajo> {
   String _datos = "";
   bool _esRemoto = false;
-  List<experiencia> _experienciasDisponibles = [
+  final List<experiencia> _experienciasDisponibles = [
     experiencia(nombre: "Flutter"),
     experiencia(nombre: "Android"),
     experiencia(nombre: "IOS"),
   ];
+  double _minValue = 0;
+  double _maxValue = 0;
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -56,9 +64,7 @@ class _busca_trabajoState extends State<busca_trabajo> {
               ),
             ],
           ),
-          Center(
-            child: Text("Coding experience in"),
-          ),
+          Center(child: Text("Coding experience in")),
           ListView.builder(
             shrinkWrap: true,
             itemCount: _experienciasDisponibles.length,
@@ -78,7 +84,8 @@ class _busca_trabajoState extends State<busca_trabajo> {
                       value: _experienciasDisponibles[index].tienesExperiencia,
                       onChanged: (value) {
                         setState(() {
-                        _experienciasDisponibles[index].tienesExperiencia=value!;
+                          _experienciasDisponibles[index].tienesExperiencia =
+                              value!;
                         });
                       },
                     ),
@@ -86,6 +93,41 @@ class _busca_trabajoState extends State<busca_trabajo> {
                 ],
               );
             },
+          ),
+          Center(child: Text("Salary")),
+          Row(
+            children: [
+
+              Expanded(
+                child: CupertinoRangeSlider(
+                  minValue: _minValue,
+                  maxValue: _maxValue,
+                  min: 0,
+                  max: 100,
+                  onMaxChanged: (maxValue) {
+                    setState(() {
+                      _maxValue = maxValue;
+                    });
+                  },
+                  onMinChanged: (minValue) {
+                    setState(() {
+                      _minValue = minValue;
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+          CupertinoButton.filled(
+            child: const Text("Entrar"),
+            onPressed: () {
+                Navigator.push(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (context) => trabajo_encontrado(trabajo: _datos,isRemoto: _esRemoto,experiencias: _experienciasDisponibles, min_salario: _minValue, max_salario: _maxValue,),
+                  ),
+                );
+              }
           ),
         ],
       ),
