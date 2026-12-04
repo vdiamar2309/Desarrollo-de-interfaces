@@ -40,7 +40,9 @@ class trabajo_encontrado extends StatelessWidget {
         Text(_trabajo),
         Text(remotoString(_isRemoto)),
         Text("Experience in ${obtener_nombre_experiencias(_experiencias)}"),
-        Text("Salary from ${_min_salario.toInt()}k to ${_max_salario.toInt()}k"),
+        Text(
+          "Salary from ${_min_salario.toInt()}k to ${_max_salario.toInt()}k",
+        ),
       ],
     );
   }
