@@ -4,6 +4,31 @@
     documentación.
 [] TODO: Incluir flutter_lorem (paquete) para generar el texto. 10 parrafos y 1000 palabras. 
 [] TODO: El botón aparece cuando el usuario lee el contenido completo del texto. 
-[] TOOD: Funcionalidad del slider. 
+[] TODO: Funcionalidad del slider.
 [] TODO: Mi código es legible y está bien comentando.
  */
+import 'package:material_ui/material_ui.dart';
+
+class terms_conditions extends StatelessWidget {
+  const terms_conditions({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          AppBar(
+            backgroundColor: Color.fromRGBO(239, 56, 103, 1),
+            title: Center(
+              child: Text(
+                "Términos y Condiciones",
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            actions: [],
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,4 +1,4 @@
-# catgame
+# cat_game
 
 A new Flutter project.
 

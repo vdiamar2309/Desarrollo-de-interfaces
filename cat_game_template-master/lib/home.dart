@@ -13,6 +13,7 @@
 [X] TODO: Añadir funcionalidad al botón.
 [X] TODO: Mi código es legible y está bien comentando.
  */
+import 'package:cat_game/terms_conditions.dart';
 import 'package:material_ui/material_ui.dart';
 
 class home extends StatefulWidget {
@@ -99,11 +100,17 @@ class _homeState extends State<home> {
                       }
                     }),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {}
-                    },
-                    child: Row(children: [Icon(Icons.gamepad), Text("GO!!")]),
+                  SizedBox(
+                    height: 100,
+                    width: 300,
+                    child: FilledButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => terms_conditions()));
+                        }
+                      },
+                      child: Row(children: [Icon(Icons.gamepad), Text("GO!!")]),
+                    ),
                   ),
                 ],
               ),
