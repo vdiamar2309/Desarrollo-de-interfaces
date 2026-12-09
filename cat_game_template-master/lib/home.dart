@@ -1,6 +1,6 @@
 /*
-[] TODO: Añadir los elementos para desarrollar la interfaz sin estilos.
-[] TODO: Añadir estilos para que la interfaz sea identica a la reflejada en la
+[X] TODO: Añadir los elementos para desarrollar la interfaz sin estilos.
+[X] TODO: Añadir estilos para que la interfaz sea identica a la reflejada en la
     documentación.
 [] TODO: Estilo de los campos de entrada cambian cuando tienen el foco. 
 [] TODO: Añadir para el primer campo de entrada la validación. Su valor debe tener entre 
@@ -13,7 +13,7 @@
 [] TODO: Añadir funcionalidad al botón.
 [] TODO: Mi código es legible y está bien comentando.
  */
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class home extends StatefulWidget {
   const home({super.key});
@@ -23,17 +23,96 @@ class home extends StatefulWidget {
 }
 
 class _homeState extends State<home> {
+  final controlador_nombre = TextEditingController();
+  final controlador_apellido = TextEditingController();
+  final controlador_edad = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
           Center(
-            child: Image.asset("logo.png"),
-          )
+            child: SizedBox(
+              width: 240,
+              height: 240,
+              child: Image.asset("assets/images/logo.png"),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsetsGeometry.directional(start: 50, end: 50),
+            child: Column(
+              children: [
+                TextFormField(
+                  decoration: const InputDecoration(
+                    focusedBorder: UnderlineInputBorder(),
+                    border: OutlineInputBorder(),
+                    hintText: "First Name",
+                  ),
+                  controller: controlador_nombre,
+                  maxLength: 10,
+                  validator: ((value) {
+                    return value!.isNotEmpty &&
+                            value.trim().length > 3 &&
+                            value.trim().isNotEmpty
+                        ? null
+                        : "El nombre debe tener más de 3 caracteres y no estar vacío";
+                  }),
+                  autovalidateMode: .onUserInteraction,
+                ),
+                TextFormField(
+                  decoration: const InputDecoration(
+                    focusedBorder: UnderlineInputBorder(),
+                    border: OutlineInputBorder(),
+                    hintText: "Last Name",
+                  ),
+                  controller: controlador_apellido,
+                  maxLength: 10,
+                  validator: ((value) {
+                    return value!.isNotEmpty &&
+                            value.trim().length > 3 &&
+                            value.trim().isNotEmpty
+                        ? null
+                        : "El apellido debe tener más de 3 caracteres y no estar vacío";
+                  }),
+                  autovalidateMode: .onUserInteraction,
+                ),
+                TextFormField(
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    hintText: "Age",
+                    focusedBorder: UnderlineInputBorder(),
+                  ),
+                  controller: controlador_edad,
+                  maxLength: 3,
+                  keyboardType: .number,
+                  validator: ((value) {
+                    if (int.tryParse(value!) != null) {
+                      return value.isNotEmpty &&
+                              int.parse(value) >= 18 &&
+                              int.parse(value) <= 100
+                          ? null
+                          : "La edad debe ser entre 18 y 100";
+                    } else {
+                      return "La edad debe ser un numero";
+                    }
+                  }),
+                  autovalidateMode: .onUserInteraction,
+                ),
+              ],
+
+            ),
+          ),
+          TextButton(onPressed: () {
+
+          }, child: Row(
+              children: [
+                Icon(Icons.gamepad),
+                Text("GO!!")
+              ]
+          )),
         ],
       ),
     );
   }
 }
-
