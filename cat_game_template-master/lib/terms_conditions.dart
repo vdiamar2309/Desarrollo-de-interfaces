@@ -16,17 +16,17 @@ class terms_conditions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color.fromRGBO(239, 56, 103, 1),
+        backgroundColor: Color.fromRGBO(176,32,77, 1),
         title: Center(
           child: Text(
             "Términos y Condiciones",
             style: TextStyle(color: Colors.white),
           ),
         ),
-        actions: [],
+        actions: [IconButton(onPressed: null, icon: Icon(Icons.gamepad,color: Color.fromRGBO(239,56,103, 1)))],
       ),
       body: SingleChildScrollView(
-        child: Column(children: [Container(color: Colors.white)]),
+        child: Column(children: []),
       ),
     );
   }

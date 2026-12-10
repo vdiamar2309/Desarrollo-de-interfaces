@@ -31,9 +31,11 @@ class _homeState extends State<home> {
 
   @override
   Widget build(BuildContext context) {
+    // SingleCHildScrollView para evitar problemas de altura
     return SingleChildScrollView(
       child: Column(
         children: [
+          //Pongo la imagen en un Center arriba del tödo
           Center(
             child: SizedBox(
               width: 240,
@@ -41,20 +43,30 @@ class _homeState extends State<home> {
               child: Image.asset("assets/images/logo.png"),
             ),
           ),
+          //El padding para que no esté pegado a los bordes de la aplicación
           Padding(
             padding: EdgeInsetsGeometry.directional(start: 50, end: 50),
+            //El hijo del padding es un formulario y la key una que he creado yo para luego al pulsar el botón haga el verificado del formulario
+            //Aunque podría haber puesto el autovalidate en cada TextField
             child: Form(
               key: _formKey,
               child: Column(
                 children: [
+                  //Input de texto
                   TextFormField(
+                    //Con la decoración de que sea rectangular y en el foco cambie a lo especificado
                     decoration: const InputDecoration(
                       focusedBorder: UnderlineInputBorder(),
                       border: OutlineInputBorder(),
+                      //El hint
                       hintText: "First Name",
                     ),
+                    //Controlador
                     controller: controlador_nombre,
+                    //Tamaño maximo
                     maxLength: 10,
+                    //En el caso que el valor no esté vacio sea más de 3 caracteres ignorando espacios al principio y al final
+                    //Y no sea nulo pues no muestra nada cuando lo verifica en el caso contrario devuelve el mensaje en pantalla
                     validator: ((value) {
                       return value!.isNotEmpty &&
                               value.trim().length > 3 &&
@@ -79,6 +91,7 @@ class _homeState extends State<home> {
                           : "El apellido debe tener más de 3 caracteres y no estar vacío";
                     }),
                   ),
+                  //Misma decoración
                   TextFormField(
                     decoration: const InputDecoration(
                       border: OutlineInputBorder(),
@@ -86,28 +99,34 @@ class _homeState extends State<home> {
                       focusedBorder: UnderlineInputBorder(),
                     ),
                     controller: controlador_edad,
+                    //Un maximo de 3
                     maxLength: 3,
+                    //El tipo de teclado de numeros
                     keyboardType: .number,
+                    //Si es nulo o es un caracter y no es capaz de parsearlo va a dar el mensaje de error
                     validator: ((value) {
-                      if (int.tryParse(value!) != null) {
-                        return value.isNotEmpty &&
-                                int.parse(value) >= 18 &&
-                                int.parse(value) <= 100
-                            ? null
-                            : "La edad debe ser entre 18 y 100";
-                      } else {
-                        return "La edad debe ser un numero";
-                      }
+                      //En el caso que sea igual o mayor 18 o igual o menor 100 nulo
+                      //En el caso contrario muestra el mensaje de error de la edad (He puesto el if else corto con el ide)
+                      return int.tryParse(value!) != null
+                          ? value.isNotEmpty &&
+                                    int.parse(value) >= 18 &&
+                                    int.parse(value) <= 100
+                                ? null
+                                : "La edad debe ser entre 18 y 100"
+                          : "La edad debe ser un numero";
                     }),
                   ),
+                  //Un botón con ese tamaño
                   SizedBox(
                     height: 45,
                     width: 100,
                     child: FilledButton(
+                      //El estilo con el color rosita y que sea rectangular
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Color.fromRGBO(239,56,103,1),
+                        backgroundColor: Color.fromRGBO(239, 56, 103, 1),
                         shape: RoundedRectangleBorder(),
                       ),
+                      //En el caso de ser pulsado lo valida si es valido pone la pantalla de términos y condiciones
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           Navigator.push(
@@ -118,6 +137,7 @@ class _homeState extends State<home> {
                           );
                         }
                       },
+                      //El Go y el icono del gamepad en azul
                       child: Row(
                         children: [
                           Expanded(
@@ -129,10 +149,7 @@ class _homeState extends State<home> {
                               ),
                             ),
                           ),
-                          Text(
-                            "GO!!",
-                            style: TextStyle(color: Colors.black),
-                          ),
+                          Text("GO!!", style: TextStyle(color: Colors.black)),
                         ],
                       ),
                     ),
