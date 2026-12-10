@@ -14,20 +14,20 @@ class terms_conditions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AppBar(
-          backgroundColor: Color.fromRGBO(239, 56, 103, 1),
-          title: Center(
-            child: Text(
-              "Términos y Condiciones",
-              style: TextStyle(color: Colors.white),
-            ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Color.fromRGBO(239, 56, 103, 1),
+        title: Center(
+          child: Text(
+            "Términos y Condiciones",
+            style: TextStyle(color: Colors.white),
           ),
-          actions: [],
         ),
-        Container(color: Colors.white, child: SingleChildScrollView()),
-      ],
+        actions: [],
+      ),
+      body: SingleChildScrollView(
+        child: Column(children: [Container(color: Colors.white)]),
+      ),
     );
   }
 }
