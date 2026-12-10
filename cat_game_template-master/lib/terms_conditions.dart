@@ -11,9 +11,17 @@ import 'package:cat_game/ui/slider_jugadores.dart';
 import 'package:flutter_lorem/flutter_lorem.dart';
 import 'package:material_ui/material_ui.dart';
 
-class terms_conditions extends StatelessWidget {
+class terms_conditions extends StatefulWidget {
   const terms_conditions({super.key});
 
+  @override
+  State<terms_conditions> createState() => _terms_conditionsState();
+}
+
+class _terms_conditionsState extends State<terms_conditions> {
+
+  late final ScrollController _controller;
+  String texto = lorem(paragraphs: 10, words: 1000);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,31 +34,18 @@ class terms_conditions extends StatelessWidget {
           ),
         ),
         actions: [
-          ?boton_terminos()
         ],
       ),
       body: SingleChildScrollView(
+        controller: _controller,
         child: Padding(
           padding: const EdgeInsets.all(30.0),
           child: Column(children: [
-            Text(lorem(paragraphs: 10, words: 1000)),
+            Text(texto),
             slider_jugadores()
           ]),
         ),
       ),
     );
   }
-  Widget? boton_terminos() {
-
-
-    bool params=false;
-      if(params == true){
-        return  IconButton(
-          onPressed: null,
-          icon:Icon(Icons.gamepad, color: Color.fromRGBO(239, 56, 103, 1))
-        );
-      } else {
-        null;
-      }
-    }
 }
