@@ -101,15 +101,34 @@ class _homeState extends State<home> {
                     }),
                   ),
                   SizedBox(
-                    height: 100,
-                    width: 300,
+                    height: 45,
+                    width: 100,
                     child: FilledButton(
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(),
+                      ),
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => terms_conditions()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => terms_conditions(),
+                            ),
+                          );
                         }
                       },
-                      child: Row(children: [Icon(Icons.gamepad), Text("GO!!")]),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.gamepad,
+                            color: Color.fromRGBO(33, 150, 243, 1),
+                          ),
+                          Text(
+                            "GO!!",
+                            style: TextStyle(color: Colors.black),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
