@@ -105,6 +105,7 @@ class _homeState extends State<home> {
                     width: 100,
                     child: FilledButton(
                       style: ElevatedButton.styleFrom(
+                        backgroundColor: Color.fromRGBO(239,56,103,1),
                         shape: RoundedRectangleBorder(),
                       ),
                       onPressed: () {
@@ -119,9 +120,14 @@ class _homeState extends State<home> {
                       },
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.gamepad,
-                            color: Color.fromRGBO(33, 150, 243, 1),
+                          Expanded(
+                            child: Container(
+                              alignment: .centerStart,
+                              child: Icon(
+                                Icons.gamepad,
+                                color: Color.fromRGBO(33, 150, 243, 1),
+                              ),
+                            ),
                           ),
                           Text(
                             "GO!!",
