@@ -3,7 +3,7 @@
 [X] TODO: Añadir elementos y estilos para que la interfaz sea identica a la reflejada en la
     documentación.
 [X] TODO: Incluir flutter_lorem (paquete) para generar el texto. 10 parrafos y 1000 palabras.
-[] TODO: El botón aparece cuando el usuario lee el contenido completo del texto.
+[X] TODO: El botón aparece cuando el usuario lee el contenido completo del texto.
 [X] TODO: Funcionalidad del slider.
 [X] TODO: Mi código es legible y está bien comentando.
  */
@@ -19,31 +19,66 @@ class terms_conditions extends StatefulWidget {
 }
 
 class _terms_conditionsState extends State<terms_conditions> {
+  //Creo un controlador para el scroll
+  final ScrollController _controller = ScrollController();
+  //Indico los párrafos y las palabras del texto lo pongo aquí porque si no luego me cambia el texto al modificar el slider
+  String _texto = lorem(paragraphs: 10, words: 1000);
+  //Un booleano que si llega al final se muestra el botón
+  bool _reachedEnd = false;
 
-  late final ScrollController _controller;
-  String texto = lorem(paragraphs: 10, words: 1000);
+  @override
+  void initState() {
+    super.initState();
+    //Creo un listener para el scroll en el caso en el que cumpla las condiciones de la posición que le he impuesto el boolean cambia
+    //Aquí me he tenido que ayudar con IA la cual me puso algo de WidgetsBinding que no hice caso al final solo hice el controlador con ayuda
+    _controller.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    //La posición la pongo en una variable
+    final pos = _controller.position;
+    /*Si la posición de los pixeles es igual al maximo significa que se los "ha leido"
+    He dejado un margen entre el maximo - 50 entonces en el caso que esté a 50 pixeles del final
+
+    En resumen si está a 50 pixeles del final la posición cumple la condición y cambia el estado
+    */
+    if (pos.pixels >= pos.maxScrollExtent - 50) {
+      setState(() => _reachedEnd = true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    //Un scaffold que tiene un appbar
     return Scaffold(
       appBar: AppBar(
+        //Color rosa
         backgroundColor: Color.fromRGBO(176, 32, 77, 1),
+        //El título centrado
         title: Center(
+          //El texto del título
           child: Text(
             "Términos y Condiciones",
+            //Que el texto sea blanco
             style: TextStyle(color: Colors.white),
           ),
         ),
         actions: [
+          //El icono si está en los ultimos 50 pixeles antes del final
+          if (_reachedEnd)
+            IconButton(
+              onPressed: null,
+              icon: Icon(Icons.radar, color: Colors.pink),
+            ),
         ],
       ),
       body: SingleChildScrollView(
+        //El controlador del Scroll
         controller: _controller,
         child: Padding(
           padding: const EdgeInsets.all(30.0),
-          child: Column(children: [
-            Text(texto),
-            slider_jugadores()
-          ]),
+          //el texto y el slider
+          child: Column(children: [Text(_texto), slider_jugadores()]),
         ),
       ),
     );
