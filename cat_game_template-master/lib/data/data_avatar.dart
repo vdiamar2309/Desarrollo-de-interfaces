@@ -278,13 +278,18 @@ class DataAvatar {
       "job_title": "Sales Representative",
     },
   ];
-  List<Avatar> toList() {
+  List<Avatar> toList({required int cantidadPersonajes}) {
     List<Avatar> avatarList =[];
     int i =1;
     for (Map mapa in rawData) {
-      avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"],image: "assets/avatars/avatar_{$i}.png"));
+      avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"],image: "assets/avatars/avatar_$i.png"));
     i++;
     }
+
+    for (var i = 0; i < cantidadPersonajes; i++) {
+      avatarList.removeLast();
+    }
+
     return avatarList;
   }
 }
