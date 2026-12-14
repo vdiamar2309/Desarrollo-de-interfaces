@@ -8,6 +8,7 @@
 [X] TODO: Mi código es legible y está bien comentando.
  */
 import 'package:cat_game/data/data_avatar.dart';
+import 'package:cat_game/select_avatar.dart';
 import 'package:flutter_lorem/flutter_lorem.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,7 +35,7 @@ class _terms_conditionsState extends State<terms_conditions> {
     _controller.addListener(_onScroll);
   }
 
-  double numeroJugadores = 1;
+  double _numeroJugadores = 1;
   final double maxJugadores = DataAvatar.rawData.length.toDouble();
 
   void _onScroll() {
@@ -70,8 +71,16 @@ class _terms_conditionsState extends State<terms_conditions> {
           //El icono si está en los ultimos 50 pixeles antes del final
           if (_reachedEnd)
             IconButton(
-              onPressed: null,
               icon: Icon(Icons.radar, color: Colors.pink),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (BuildContext context) =>
+                        select_avatar(numeroJugadores: _numeroJugadores),
+                  ),
+                );
+              },
             ),
         ],
       ),
@@ -92,15 +101,15 @@ class _terms_conditionsState extends State<terms_conditions> {
                     child: Slider(
                       max: maxJugadores,
                       divisions: maxJugadores.toInt(),
-                      label: "${numeroJugadores + 1}",
+                      label: "${_numeroJugadores + 1}",
                       onChanged: (double value) {
                         setState(() {
-                          numeroJugadores = value;
+                          _numeroJugadores = value;
                         });
                       },
                       activeColor: Color.fromRGBO(14, 83, 98, 1),
                       inactiveColor: Color.fromRGBO(176, 32, 77, 1),
-                      value: numeroJugadores,
+                      value: _numeroJugadores,
                     ),
                   ),
                 ],

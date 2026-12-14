@@ -10,17 +10,42 @@
 import 'package:material_ui/material_ui.dart';
 
 class select_avatar extends StatefulWidget {
-  const select_avatar({super.key,required this._numeroJugadores});
+  const select_avatar({super.key, required this._numeroJugadores});
   final _numeroJugadores;
   @override
   State<select_avatar> createState() => _select_avatarState();
 }
 
 class _select_avatarState extends State<select_avatar> {
-
-//TODO: Usar wrap para apilar los circulos de los avatares
+  //TODO: Usar wrap para apilar los circulos de los avatares
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(
+        //Color rosa
+        backgroundColor: Color.fromRGBO(176, 32, 77, 1),
+        //El título centrado
+        title: Center(
+          //El texto del título
+          child: Text(
+            "Choose your avatar",
+            //Que el texto sea blanco
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+        actions: [
+          //pongo el iconito de carmelo porque no encuentro los guantes de boxeo
+          IconButton(onPressed: null, icon: Icon(Icons.apple)),
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Wrap(
+          direction: .vertical,
+          children: [
+
+          ],
+        ),
+      ),
+    );
   }
 }
