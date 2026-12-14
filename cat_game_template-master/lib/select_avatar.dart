@@ -7,6 +7,8 @@
 [] TODO: Funcionalidad del botón de la parte superior derecha.
 [] TODO: Mi código es legible y está bien comentando.
  */
+import 'package:cat_game/data/avatar.dart';
+import 'package:cat_game/data/data_avatar.dart';
 import 'package:material_ui/material_ui.dart';
 
 class select_avatar extends StatefulWidget {
@@ -18,6 +20,8 @@ class select_avatar extends StatefulWidget {
 
 class _select_avatarState extends State<select_avatar> {
   //TODO: Usar wrap para apilar los circulos de los avatares
+
+  final List<Avatar> _avatares = DataAvatar().toList();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,14 +39,18 @@ class _select_avatarState extends State<select_avatar> {
         ),
         actions: [
           //pongo el iconito de carmelo porque no encuentro los guantes de boxeo
-          IconButton(onPressed: null, icon: Icon(Icons.apple)),
+          IconButton(
+            onPressed: null,
+            icon: Icon(Icons.apple, color: Colors.white),
+          ),
         ],
       ),
       body: SingleChildScrollView(
         child: Wrap(
           direction: .vertical,
           children: [
-
+            for (Avatar a in _avatares)
+              CircleAvatar(child: Image.asset(a.image)),
           ],
         ),
       ),

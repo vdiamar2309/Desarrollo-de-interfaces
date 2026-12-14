@@ -1,3 +1,5 @@
+import 'package:cat_game/data/avatar.dart';
+
 /// Contiene los datos con los que trabajares en nuestra App
 /// Se puede añadir más funcionalidad.
 class DataAvatar {
@@ -276,4 +278,11 @@ class DataAvatar {
       "job_title": "Sales Representative",
     },
   ];
+  List<Avatar> toList() {
+    List<Avatar> avatarList =[];
+    for (Map mapa in rawData) {
+      avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"]));
+    }
+    return avatarList;
+  }
 }
