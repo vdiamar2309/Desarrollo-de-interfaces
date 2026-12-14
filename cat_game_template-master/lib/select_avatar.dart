@@ -21,12 +21,14 @@ class select_avatar extends StatefulWidget {
 }
 
 class _select_avatarState extends State<select_avatar> {
-
-   @override
-  void initState(){
-  //Necesito el numero de jugadores para inicializar la lista de avatares
-    _avatares = DataAvatar().toList(cantidadPersonajes: widget._numeroJugadores.toInt());
+  @override
+  void initState() {
+    //Necesito el numero de jugadores para inicializar la lista de avatares
+    _avatares = DataAvatar().toList(
+      cantidadPersonajes: widget._numeroJugadores.toInt(),
+    );
   }
+
   //Al no ser inicializado debe ser late
   late final List<Avatar> _avatares;
 
@@ -56,22 +58,29 @@ class _select_avatarState extends State<select_avatar> {
       //El scroll de la pantalla
       body: SingleChildScrollView(
         //Hijo un Column
-        child: Column(
-          children: [
+
             //Y un wrap para que los elementos que se coloquen de forma vertical
-            Wrap(
-              direction: .vertical,
-              children: [
-                //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
-                //Para que tenga todos los avatares un circulo
-                for (Avatar a in _avatares)
-                  //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
-                  CircleAvatar(child: Image.asset(a.image!)),
-              ],
-            ),
-          ],
-        ),
-      ),
+         child: Center(
+           child: SizedBox(
+             width: .infinity,
+             child: Wrap(
+               direction: .horizontal,
+               children: [
+                 //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
+                 //Para que tenga todos los avatares un circulo
+                 for (Avatar a in _avatares)
+                 //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
+                   SizedBox(
+                     width: 100,
+                     height: 100,
+                     child: CircleAvatar(child: Image.asset(a.image!)),
+                   ),
+
+               ],
+             ),
+           ),
+         ),
+        )
     );
   }
 }
