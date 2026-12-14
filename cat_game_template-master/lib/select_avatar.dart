@@ -7,3 +7,20 @@
 [] TODO: Funcionalidad del botón de la parte superior derecha.
 [] TODO: Mi código es legible y está bien comentando.
  */
+import 'package:material_ui/material_ui.dart';
+
+class select_avatar extends StatefulWidget {
+  const select_avatar({super.key,required this._numeroJugadores});
+  final _numeroJugadores;
+  @override
+  State<select_avatar> createState() => _select_avatarState();
+}
+
+class _select_avatarState extends State<select_avatar> {
+
+//TODO: Usar wrap para apilar los circulos de los avatares
+  @override
+  Widget build(BuildContext context) {
+    return const Placeholder();
+  }
+}

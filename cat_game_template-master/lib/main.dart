@@ -11,6 +11,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.grey[300]
+      ),
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         body: home(

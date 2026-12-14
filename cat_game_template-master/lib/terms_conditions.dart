@@ -7,7 +7,7 @@
 [X] TODO: Funcionalidad del slider.
 [X] TODO: Mi código es legible y está bien comentando.
  */
-import 'package:cat_game/ui/slider_jugadores.dart';
+import 'package:cat_game/data/data_avatar.dart';
 import 'package:flutter_lorem/flutter_lorem.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,6 +33,9 @@ class _terms_conditionsState extends State<terms_conditions> {
     //Aquí me he tenido que ayudar con IA la cual me puso algo de WidgetsBinding que no hice caso al final solo hice el controlador con ayuda
     _controller.addListener(_onScroll);
   }
+
+  double numeroJugadores = 1;
+  final double maxJugadores = DataAvatar.rawData.length.toDouble();
 
   void _onScroll() {
     //La posición la pongo en una variable
@@ -78,7 +81,32 @@ class _terms_conditionsState extends State<terms_conditions> {
         child: Padding(
           padding: const EdgeInsets.all(30.0),
           //el texto y el slider
-          child: Column(children: [Text(_texto), slider_jugadores()]),
+          child: Column(
+            children: [
+              Text(_texto),
+              Row(
+                children: [
+                  Icon(Icons.people, color: Color.fromRGBO(30, 30, 30, 1)),
+                  //Expando la barra para que ocupe hasta el final de ancho
+                  Expanded(
+                    child: Slider(
+                      max: maxJugadores,
+                      divisions: maxJugadores.toInt(),
+                      label: "${numeroJugadores + 1}",
+                      onChanged: (double value) {
+                        setState(() {
+                          numeroJugadores = value;
+                        });
+                      },
+                      activeColor: Color.fromRGBO(14, 83, 98, 1),
+                      inactiveColor: Color.fromRGBO(176, 32, 77, 1),
+                      value: numeroJugadores,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
