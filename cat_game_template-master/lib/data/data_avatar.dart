@@ -280,8 +280,10 @@ class DataAvatar {
   ];
   List<Avatar> toList() {
     List<Avatar> avatarList =[];
+    int i =1;
     for (Map mapa in rawData) {
-      avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"]));
+      avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"],image: "assets/avatars/avatar_{$i}.png"));
+    i++;
     }
     return avatarList;
   }
