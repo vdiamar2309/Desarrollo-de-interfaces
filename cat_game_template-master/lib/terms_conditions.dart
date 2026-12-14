@@ -35,7 +35,7 @@ class _terms_conditionsState extends State<terms_conditions> {
     _controller.addListener(_onScroll);
   }
 
-  double _numeroJugadores = 1;
+  late double _numeroJugadores;
   final double maxJugadores = DataAvatar.rawData.length.toDouble();
 
   void _onScroll() {
@@ -101,7 +101,10 @@ class _terms_conditionsState extends State<terms_conditions> {
                     child: Slider(
                       max: maxJugadores,
                       divisions: maxJugadores.toInt(),
-                      label: "${_numeroJugadores + 1}",
+                      min: 1,
+                      //Pongo un round para que no sea el label 1.0 y sea un numero redondo
+                      //Round devuelve un int
+                      label: "${_numeroJugadores.round()}",
                       onChanged: (double value) {
                         setState(() {
                           _numeroJugadores = value;
@@ -109,7 +112,7 @@ class _terms_conditionsState extends State<terms_conditions> {
                       },
                       activeColor: Color.fromRGBO(14, 83, 98, 1),
                       inactiveColor: Color.fromRGBO(176, 32, 77, 1),
-                      value: _numeroJugadores,
+                      value: _numeroJugadores=1,
                     ),
                   ),
                 ],

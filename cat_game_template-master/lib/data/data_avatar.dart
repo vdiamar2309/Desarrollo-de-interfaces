@@ -285,11 +285,9 @@ class DataAvatar {
       avatarList.add(Avatar(id: mapa["id"],firstName: mapa["first_name"],lastName: mapa["last_name"],age: mapa["age"],jobTitle: mapa["job_title"],image: "assets/avatars/avatar_$i.png"));
     i++;
     }
-
-    for (var i = 0; i < cantidadPersonajes; i++) {
+    for (var i = 0; i < avatarList.length-cantidadPersonajes; i++) {
       avatarList.removeLast();
     }
-
     return avatarList;
   }
 }
