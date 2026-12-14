@@ -35,7 +35,7 @@ class _terms_conditionsState extends State<terms_conditions> {
     _controller.addListener(_onScroll);
   }
 
-  late double _numeroJugadores;
+  double _numeroJugadores = 1;
   final double maxJugadores = DataAvatar.rawData.length.toDouble();
 
   void _onScroll() {
@@ -76,8 +76,9 @@ class _terms_conditionsState extends State<terms_conditions> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (BuildContext context) =>
-                        select_avatar(numeroJugadores: _numeroJugadores),
+                    builder: (BuildContext context) => select_avatar(
+                      numeroJugadores: _numeroJugadores.round(),
+                    ),
                   ),
                 );
               },
@@ -112,7 +113,7 @@ class _terms_conditionsState extends State<terms_conditions> {
                       },
                       activeColor: Color.fromRGBO(14, 83, 98, 1),
                       inactiveColor: Color.fromRGBO(176, 32, 77, 1),
-                      value: _numeroJugadores=1,
+                      value: _numeroJugadores,
                     ),
                   ),
                 ],

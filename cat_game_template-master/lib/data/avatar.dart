@@ -10,5 +10,12 @@ class Avatar {
   String? jobTitle;
   String? image;
 
-  Avatar({this.id, this.firstName, this.lastName, this.age, this.jobTitle,this.image});
+  Avatar({
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.age,
+    this.jobTitle,
+    this.image,
+  });
 }
