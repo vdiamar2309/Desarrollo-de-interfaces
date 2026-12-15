@@ -116,6 +116,11 @@ class _select_avatarState extends State<select_avatar> {
           //Y usar expanded me da error
           width: .infinity,
           //Wrap para que se ponga uno al lado de otro en el caso que no quepan más se pone abajo
+          /* https://api.flutter.dev/flutter/widgets/Wrap-class.html
+          * Esto también lo copiñ
+          * Más detallado https://youtu.be/z5iw2SeFx2M
+          */
+
           child: Wrap(
             //Lo alineo al centro
             alignment: .center,

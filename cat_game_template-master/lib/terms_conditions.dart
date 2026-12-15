@@ -35,7 +35,7 @@ class _terms_conditionsState extends State<terms_conditions> {
     _controller.addListener(_onScroll);
   }
 
-  double _numeroJugadores = 1;
+  double _numeroJugadores = 2;
   final double maxJugadores = DataAvatar.rawData.length.toDouble();
 
   void _onScroll() {
@@ -102,7 +102,7 @@ class _terms_conditionsState extends State<terms_conditions> {
                     child: Slider(
                       max: maxJugadores,
                       divisions: maxJugadores.toInt(),
-                      min: 1,
+                      min: 2,
                       //Pongo un round para que no sea el label 1.0 y sea un numero redondo
                       //Round devuelve un int
                       label: "${_numeroJugadores.round()}",
