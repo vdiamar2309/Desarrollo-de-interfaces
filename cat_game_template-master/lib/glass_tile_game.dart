@@ -38,7 +38,7 @@ class _glass_tile_gameState extends State<glass_tile_game> {
       }
     });
   }
-
+  //
   int _cristalActual = 1;
   @override
   Widget build(BuildContext context) {
