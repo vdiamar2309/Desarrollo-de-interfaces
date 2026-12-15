@@ -9,7 +9,6 @@
  */
 import 'package:cat_game/data/avatar.dart';
 import 'package:cat_game/data/data_avatar.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:material_ui/material_ui.dart';
 
 class select_avatar extends StatefulWidget {
@@ -50,10 +49,9 @@ class _select_avatarState extends State<select_avatar> {
           ),
         ),
         actions: [
-          //pongo el iconito de carmelo porque no encuentro los guantes de boxeo
           IconButton(
             onPressed: null,
-            icon: Icon(Icons.apple, color: Colors.white),
+            icon: Icon(Icons.sports_mma, color: Colors.white),
           ),
         ],
       ),
@@ -62,45 +60,50 @@ class _select_avatarState extends State<select_avatar> {
         //Hijo un Column
 
         //Y un wrap para que los elementos que se coloquen de forma vertical
-        child: Center(
-          child: SizedBox(
-            width: .infinity,
-            child: Wrap(
-              direction: .horizontal,
-              children: [
-                //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
-                //Para que tenga todos los avatares un circulo
-                for (Avatar a in _avatares)
-                  //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
-                  SizedBox(
-                    width: 100,
-                    height: 100,
-                    //creo un detector de gestos
-                    child: GestureDetector(
-                      //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
-                      onTap: () {
-                        setState(() {
-                          _idSeleccionado = a.id!;
-                        });
-                      },
-                      child: CircleAvatar(
-                        //Si el id es el mismo que el de la variable del valor actual del for entonces es del color predeterminado o el seleccionado
-                        backgroundColor: _idSeleccionado == a.id
-                            ? Color.fromRGBO(176, 32, 77, 1)
-                            : Color.fromRGBO(14, 83, 98, 1),
-                        child: SizedBox(
-                          width: 75,
-                          height: 75,
-                          child: Image.asset(a.image!),
+
+          child:SizedBox(
+                width: .infinity,
+                child: Wrap(
+                  spacing: 10,
+                  direction: .horizontal,
+                  children: [
+                    //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
+                    //Para que tenga todos los avatares un circulo
+                    for (Avatar a in _avatares)
+                      //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
+                      SizedBox(
+                        width: 125,
+                        height: 125,
+                        //creo un detector de gestos
+                        child: GestureDetector(
+                          //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
+                          onTap: () {
+                            setState(() {
+                              _idSeleccionado = a.id!;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(10.0),
+                            child: CircleAvatar(
+                              //Si el id es el mismo que el de la variable del valor actual del for entonces es del color predeterminado o el seleccionado
+                              backgroundColor: _idSeleccionado == a.id
+                                  ? Color.fromRGBO(176, 32, 77, 1)
+                                  : Color.fromRGBO(14, 83, 98, 1),
+                              child: SizedBox(
+                                width: 75,
+                                height: 75,
+                                child: Image.asset(a.image!),
+                              ),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-              ],
-            ),
+                  ],
+                ),
+              ),
+
           ),
-        ),
-      ),
+
     );
   }
 }
