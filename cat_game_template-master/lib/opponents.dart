@@ -9,3 +9,40 @@
 [] TODO: Se mantienen los estilos de los elementos seleccionados cuando hacemos scroll. 
 [] TODO: Mi código es legible y está bien comentando.
  */
+import 'package:cat_game/data/avatar.dart';
+import 'package:material_ui/material_ui.dart';
+
+class opponents extends StatefulWidget {
+  final int _idjugador;
+  final List<Avatar> _avatares;
+  const opponents({
+    super.key,
+    required this._avatares,
+    required this._idjugador,
+  });
+
+  @override
+  State<opponents> createState() => _opponentsState();
+}
+
+class _opponentsState extends State<opponents> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        //Color rosa
+        backgroundColor: Color.fromRGBO(176, 32, 77, 1),
+        //El título centrado
+        title: Center(
+          //El texto del título
+          child: Text(
+            "Choose yours opponents",
+            //Que el texto sea blanco
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+      ),
+      body: Column(),
+    );
+  }
+}
