@@ -50,6 +50,7 @@ class _select_avatarState extends State<select_avatar> {
         ),
         actions: [
           IconButton(
+            iconSize: 35,
             onPressed: null,
             icon: Icon(Icons.sports_mma, color: Colors.white),
           ),
@@ -57,53 +58,49 @@ class _select_avatarState extends State<select_avatar> {
       ),
       //El scroll de la pantalla
       body: SingleChildScrollView(
-        //Hijo un Column
-
         //Y un wrap para que los elementos que se coloquen de forma vertical
 
-          child:SizedBox(
-                width: .infinity,
-                child: Wrap(
-                  spacing: 10,
-                  direction: .horizontal,
-                  children: [
-                    //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
-                    //Para que tenga todos los avatares un circulo
-                    for (Avatar a in _avatares)
-                      //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
-                      SizedBox(
-                        width: 125,
-                        height: 125,
-                        //creo un detector de gestos
-                        child: GestureDetector(
-                          //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
-                          onTap: () {
-                            setState(() {
-                              _idSeleccionado = a.id!;
-                            });
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(10.0),
-                            child: CircleAvatar(
-                              //Si el id es el mismo que el de la variable del valor actual del for entonces es del color predeterminado o el seleccionado
-                              backgroundColor: _idSeleccionado == a.id
-                                  ? Color.fromRGBO(176, 32, 77, 1)
-                                  : Color.fromRGBO(14, 83, 98, 1),
-                              child: SizedBox(
-                                width: 75,
-                                height: 75,
-                                child: Image.asset(a.image!),
-                              ),
-                            ),
-                          ),
+        child: SizedBox(
+          width: .infinity,
+          child: Wrap(
+            spacing: 10,
+            direction: .horizontal,
+            children: [
+              //Aquí se me ocurrió hacer un for en children porque se lo vi a Santos
+              //Para que tenga todos los avatares un circulo
+              for (Avatar a in _avatares)
+                //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
+                SizedBox(
+                  width: 125,
+                  height: 125,
+                  //creo un detector de gestos
+                  child: GestureDetector(
+                    //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
+                    onTap: () {
+                      setState(() {
+                        _idSeleccionado = a.id!;
+                      });
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: CircleAvatar(
+                        //Si el id es el mismo que el de la variable del valor actual del for entonces es del color predeterminado o el seleccionado
+                        backgroundColor: _idSeleccionado == a.id
+                            ? Color.fromRGBO(176, 32, 77, 1)
+                            : Color.fromRGBO(14, 83, 98, 1),
+                        child: SizedBox(
+                          width: 75,
+                          height: 75,
+                          child: Image.asset(a.image!),
                         ),
                       ),
-                  ],
+                    ),
+                  ),
                 ),
-              ),
-
+            ],
           ),
-
+        ),
+      ),
     );
   }
 }
