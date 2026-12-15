@@ -3,8 +3,8 @@
 [X] TODO: Crear y añadir elementos y estilos de un personaje.
 [X] TODO: Crear el layout correspondiente para mostrar todos los personajes disponibles.
 [X] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje.
-[] TODO: Mostrar el mensaje cuando se selecciona un personaje. 
-[] TODO: Funcionalidad del botón de la parte superior derecha.
+[????] TODO: Mostrar el mensaje cuando se selecciona un personaje.
+[X] TODO: Funcionalidad del botón de la parte superior derecha.
 [X] TODO: Mi código es legible y está bien comentando.
  */
 import 'package:cat_game/data/avatar.dart';
@@ -63,6 +63,8 @@ class _select_avatarState extends State<select_avatar> {
         child: SizedBox(
           width: .infinity,
           child: Wrap(
+            //Lo alineo al centro
+            alignment: .center,
             spacing: 10,
             direction: .horizontal,
             children: [
@@ -71,12 +73,20 @@ class _select_avatarState extends State<select_avatar> {
               for (Avatar a in _avatares)
                 //Aquí al no ser requerido la imagen me obliga porque puede ser nulable pero he hecho que tenga una imagen por narices en el toList
                 SizedBox(
-                  width: 125,
-                  height: 125,
+                  width: 135,
+                  height: 135,
                   //creo un detector de gestos
                   child: GestureDetector(
                     //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
-                    onTap: () {
+                    onDoubleTap: () {
+                      setState(() {
+                        if(_idSeleccionado==a.id){
+                          _idSeleccionado=-1;
+                        }
+                      });
+                    },
+                      //Problema en cualquier circulo va a hacer que se deseleccione
+                    onLongPress: () {
                       setState(() {
                         _idSeleccionado = a.id!;
                       });
