@@ -1,11 +1,11 @@
 /*
-[] TODO: Añadir elementos y estilos de la cabecera. 
-[] TODO: Crear y añadir elementos y estilos de un personaje. 
-[] TODO: Crear el layout correspondiente para mostrar todos los personajes disponibles. 
-[] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje. 
+[X] TODO: Añadir elementos y estilos de la cabecera.
+[X] TODO: Crear y añadir elementos y estilos de un personaje.
+[X] TODO: Crear el layout correspondiente para mostrar todos los personajes disponibles.
+[X] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje.
 [] TODO: Mostrar el mensaje cuando se selecciona un personaje. 
 [] TODO: Funcionalidad del botón de la parte superior derecha.
-[] TODO: Mi código es legible y está bien comentando.
+[X] TODO: Mi código es legible y está bien comentando.
  */
 import 'package:cat_game/data/avatar.dart';
 import 'package:cat_game/data/data_avatar.dart';
@@ -32,8 +32,7 @@ class _select_avatarState extends State<select_avatar> {
 
   //Al no ser inicializado debe ser late
   late final List<Avatar> _avatares;
-  Color _colorCirculo = Color.fromRGBO(14, 83, 98, 1);
-   int _idSeleccionado=-1;
+  int _idSeleccionado = -1;
 
   @override
   Widget build(BuildContext context) {
@@ -76,14 +75,16 @@ class _select_avatarState extends State<select_avatar> {
                   SizedBox(
                     width: 100,
                     height: 100,
+                    //creo un detector de gestos
                     child: GestureDetector(
+                      //Si cambiaba el color con una variable todos se iban a cambiar entonces pensé que el color podría cambiar dependiendo el id del que pulsaba
                       onTap: () {
                         setState(() {
                           _idSeleccionado = a.id!;
-
                         });
                       },
                       child: CircleAvatar(
+                        //Si el id es el mismo que el de la variable del valor actual del for entonces es del color predeterminado o el seleccionado
                         backgroundColor: _idSeleccionado == a.id
                             ? Color.fromRGBO(176, 32, 77, 1)
                             : Color.fromRGBO(14, 83, 98, 1),
