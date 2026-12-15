@@ -57,36 +57,115 @@ class _opponentsState extends State<opponents> {
         ),
         actions: [Text("${_seleccionados.length}/${_listaavatares.length}")],
       ),
-      body: Row(
-        children: [
-          Column(
-            mainAxisAlignment: .center,
-            crossAxisAlignment: .center,
-            children: [
-              SizedBox(
-                height: 300,
-                child: ListView.builder(
-                  padding: EdgeInsets.all(10),
-                  scrollDirection: .horizontal,
-                  itemBuilder: (BuildContext context, int index) {
-                    return GestureDetector(
-                      child: Padding(
-                        padding: const EdgeInsetsGeometry.only(right: 10),
-                        child: Container(
-                          width: 300,
-                          color: index % 2 == 0
-                              ? Color.fromRGBO(176, 32, 77, 1)
-                              : Color.fromRGBO(14, 83, 98, 1),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 300,
+              child: ListView.builder(
+                padding: EdgeInsets.all(10),
+                scrollDirection: .horizontal,
+                itemBuilder: (BuildContext context, int index) {
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        //Si hay un elemento que ya tiene ese id devuelvo null en el caso contrario se añade
+                        //Esto es para preveer que cuando ya esté selecionado y hacer de nuevo click se siga añadiendo el elemento y no esté de forma repetida
+                        _seleccionados.any(
+                              (element) =>
+                                  element.id == _listaavatares[index].id,
+                            )
+                            ? null
+                            : _seleccionados.add(_listaavatares[index]);
+                      });
+                    },
+                    onDoubleTap: () {
+                      setState(() {
+                        _seleccionados.remove(_listaavatares[index]);
+                      });
+                    },
+                    child: Padding(
+                      padding: const EdgeInsetsGeometry.only(right: 10),
+                      child: Container(
+                        width: 300,
+                        color:
+                            _seleccionados.any(
+                              (element) =>
+                                  element.id == _listaavatares[index].id,
+                            )
+                            ? Color.fromRGBO(176, 32, 77, 1)
+                            : Color.fromRGBO(14, 83, 98, 1),
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Center(
+                                child: Text(
+                                  "I'm ${_listaavatares[index].firstName} ",
+                                  style: TextStyle(
+                                    fontWeight: .bold,
+                                    color: Colors.grey[300],
+                                    fontSize: 30,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Center(
+                              child: Text(
+                                "${_listaavatares[index].lastName}",
+                                style: TextStyle(
+                                  fontWeight: .bold,
+                                  color: Colors.teal[500],
+                                  fontSize: 40,
+                                ),
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    width: 160,
+                                    height: 160,
+                                    child: Image.asset(
+                                      _listaavatares[index].image!,
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 5),
+                                  child: Text(
+                                    "${_listaavatares[index].jobTitle}",
+                                    style: TextStyle(
+                                      fontWeight: .bold,
+                                      color: Colors.grey[300],
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 5),
+                                  child: Text(
+                                    "${_listaavatares[index].age}",
+                                    style: TextStyle(
+                                      fontWeight: .bold,
+                                      color: Colors.grey[300],
+                                      fontSize: 20,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                    );
-                  },
-                  itemCount: _listaavatares.length,
-                ),
+                    ),
+                  );
+                },
+                itemCount: _listaavatares.length,
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
