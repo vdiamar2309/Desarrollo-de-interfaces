@@ -1,9 +1,9 @@
 /*
 [X] TODO: Añadir elementos y estilos de la cabecera.
-[-] TODO: Crear y añadir elementos y estilos de un personaje.
-[-] TODO: Crear el layout correspondiente para mostrar todos los personajes disponibles.
-[-] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje.
-[-] TODO: Actualizar contador situado en la parte superior derecha.
+[X] TODO: Crear y añadir elementos y estilos de un personaje.
+[X] TODO: Crear el layout correspondiente para mostrar todos los personajes disponibles.
+[X] TODO: Funcionalidad para seleccionar y quitar la selección de un personaje.
+[X] TODO: Actualizar contador situado en la parte superior derecha.
 [-] TODO: Mostrar el mensaje cuando se intenta seleccionar más de los personajes admitidos.
 [-] TODO: Mostrar el boton para pasar a la siguiente pantalla.
 [-] TODO: Se mantienen los estilos de los elementos seleccionados cuando hacemos scroll.
@@ -39,6 +39,7 @@ class _opponentsState extends State<opponents> {
 
   List<Avatar> _seleccionados = [];
   final List<Avatar> _listaavatares = [];
+  static const int _max = 6;
 
   @override
   Widget build(BuildContext context) {
@@ -55,118 +56,123 @@ class _opponentsState extends State<opponents> {
             style: TextStyle(color: Colors.white),
           ),
         ),
-        actions: [Text("${_seleccionados.length}/${_listaavatares.length}")],
+        actions: [Text("${_seleccionados.length}/$_max")],
       ),
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 300,
-              child: ListView.builder(
-                padding: EdgeInsets.all(10),
-                scrollDirection: .horizontal,
-                itemBuilder: (BuildContext context, int index) {
-                  return GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        //Si hay un elemento que ya tiene ese id devuelvo null en el caso contrario se añade
-                        //Esto es para preveer que cuando ya esté selecionado y hacer de nuevo click se siga añadiendo el elemento y no esté de forma repetida
-                        _seleccionados.any(
-                              (element) =>
-                                  element.id == _listaavatares[index].id,
-                            )
-                            ? null
-                            : _seleccionados.add(_listaavatares[index]);
-                      });
-                    },
-                    onDoubleTap: () {
-                      setState(() {
-                        _seleccionados.remove(_listaavatares[index]);
-                      });
-                    },
-                    child: Padding(
-                      padding: const EdgeInsetsGeometry.only(right: 10),
-                      child: Container(
-                        width: 300,
-                        color:
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 300,
+                  child: ListView.builder(
+                    padding: EdgeInsets.all(10),
+                    scrollDirection: .horizontal,
+                    itemBuilder: (BuildContext context, int index) {
+                      return GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            //Si hay un elemento que ya tiene ese id devuelvo null en el caso contrario se añade
+                            //Esto es para preveer que cuando ya esté selecionado y hacer de nuevo click se siga añadiendo el elemento y no esté de forma repetida
                             _seleccionados.any(
-                              (element) =>
-                                  element.id == _listaavatares[index].id,
-                            )
-                            ? Color.fromRGBO(176, 32, 77, 1)
-                            : Color.fromRGBO(14, 83, 98, 1),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Center(
-                                child: Text(
-                                  "I'm ${_listaavatares[index].firstName} ",
-                                  style: TextStyle(
-                                    fontWeight: .bold,
-                                    color: Colors.grey[300],
-                                    fontSize: 30,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Center(
-                              child: Text(
-                                "${_listaavatares[index].lastName}",
-                                style: TextStyle(
-                                  fontWeight: .bold,
-                                  color: Colors.teal[500],
-                                  fontSize: 40,
-                                ),
-                              ),
-                            ),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SizedBox(
-                                    width: 160,
-                                    height: 160,
-                                    child: Image.asset(
-                                      _listaavatares[index].image!,
-                                    ),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 5),
-                                  child: Text(
-                                    "${_listaavatares[index].jobTitle}",
-                                    style: TextStyle(
-                                      fontWeight: .bold,
-                                      color: Colors.grey[300],
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(right: 5),
-                                  child: Text(
-                                    "${_listaavatares[index].age}",
-                                    style: TextStyle(
-                                      fontWeight: .bold,
-                                      color: Colors.grey[300],
-                                      fontSize: 20,
-                                    ),
-                                  ),
+                                  (element) =>
+                                      element.id == _listaavatares[index].id,
                                 )
+                                ? null
+                                : _seleccionados.add(_listaavatares[index]);
+                          });
+                        },
+                        onDoubleTap: () {
+                          setState(() {
+                            _seleccionados.remove(_listaavatares[index]);
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsetsGeometry.only(right: 10),
+                          child: Container(
+                            width: 300,
+                            color:
+                                _seleccionados.any(
+                                  (element) =>
+                                      element.id == _listaavatares[index].id,
+                                )
+                                ? Color.fromRGBO(176, 32, 77, 1)
+                                : Color.fromRGBO(14, 83, 98, 1),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Center(
+                                    child: Text(
+                                      "I'm ${_listaavatares[index].firstName} ",
+                                      style: TextStyle(
+                                        fontWeight: .bold,
+                                        color: Colors.grey[300],
+                                        fontSize: 30,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Center(
+                                  child: Text(
+                                    "${_listaavatares[index].lastName}",
+                                    style: TextStyle(
+                                      fontWeight: .bold,
+                                      color: Colors.teal[500],
+                                      fontSize: 40,
+                                    ),
+                                  ),
+                                ),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: SizedBox(
+                                        width: 160,
+                                        height: 160,
+                                        child: Image.asset(
+                                          _listaavatares[index].image!,
+                                        ),
+                                      ),
+                                    ),
+                                    Column(
+                                      crossAxisAlignment: .start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(right: 5),
+                                          child: Text(
+                                            "${_listaavatares[index].jobTitle}",
+                                            style: TextStyle(
+                                              fontWeight: .bold,
+                                              color: Colors.grey[300],
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(right: 5),
+                                          child: Text(
+                                            "${_listaavatares[index].age}",
+                                            style: TextStyle(
+                                              fontWeight: .bold,
+                                              color: Colors.grey[300],
+                                              fontSize: 20,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                },
-                itemCount: _listaavatares.length,
-              ),
+                      );
+                    },
+                    itemCount: _listaavatares.length,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
     );
   }
 }
