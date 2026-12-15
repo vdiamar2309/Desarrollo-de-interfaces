@@ -31,6 +31,8 @@ class _select_avatarState extends State<select_avatar> {
 
   //Al no ser inicializado debe ser late
   late final List<Avatar> _avatares;
+  Color _colorCirculo=Color.fromRGBO(14,83,98,1);
+  late int _idSeleccionado;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +75,13 @@ class _select_avatarState extends State<select_avatar> {
                   SizedBox(
                     width: 100,
                     height: 100,
-                    child: CircleAvatar(child: Image.asset(a.image!)),
+                    child: GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _colorCirculo = Color.fromRGBO(176,32, 77,1);
+                          });
+                        },
+                        child: CircleAvatar(backgroundColor: _colorCirculo, child: SizedBox(width: 75,height: 75, child: Image.asset(a.image!)),)),
                   ),
               ],
             ),
