@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp( RestoApp());
+  runApp(RestoApp());
 }
 
 class RestoApp extends StatelessWidget {
-    RestoApp({super.key});
+  RestoApp({super.key});
 
-  List<String> comida = ["Burger Clasic","Pizza Pepperoni","Tacos al pastor"];
+  List<String> comida = ["Burger Clasic", "Pizza Pepperoni", "Tacos al pastor"];
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -21,25 +22,13 @@ class RestoApp extends StatelessWidget {
             ),
           ),
           actions: [
-            IconButton(
-              onPressed: null,
-              icon: Icon(Icons.shopping_cart),
-              color: Colors.white,
-            ),
-            IconButton(
-              onPressed: null,
-              icon: Icon(Icons.search),
-              color: Colors.white,
-            ),
-            IconButton(
-              onPressed: null,
-              icon: Icon(Icons.menu),
-              color: Colors.white,
-            ),
+            Icon(Icons.shopping_cart, color: Colors.white),
+            Icon(Icons.search, color: Colors.white),
+            Icon(Icons.menu, color: Colors.white),
           ],
           backgroundColor: Colors.blue,
         ),
-
+        body: ListView().build(context),
       ),
     );
   }
