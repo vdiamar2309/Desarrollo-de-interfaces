@@ -10,6 +10,7 @@
 [X] TODO: Mi código es legible y está bien comentando.
  */
 import 'package:cat_game/data/avatar.dart';
+import 'package:cat_game/glass_tile_game.dart';
 import 'package:material_ui/material_ui.dart';
 
 class opponents extends StatefulWidget {
@@ -59,155 +60,171 @@ class _opponentsState extends State<opponents> {
         actions: [Text("${_seleccionados.length}/$_max")],
       ),
       body: SingleChildScrollView(
-            child: Center(
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 300,
-                    child: ListView.builder(
-                      padding: EdgeInsets.all(10),
-                      scrollDirection: .horizontal,
-                      itemBuilder: (BuildContext context, int index) {
-                        return GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              //Si hay un elemento que ya tiene ese id devuelvo null en el caso contrario se añade
-                              //Esto es para preveer que cuando ya esté selecionado y hacer de nuevo click se siga añadiendo el elemento y no esté de forma repetida
+        child: Center(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 300,
+                child: ListView.builder(
+                  padding: EdgeInsets.all(10),
+                  scrollDirection: .horizontal,
+                  itemBuilder: (BuildContext context, int index) {
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          //Si hay un elemento que ya tiene ese id devuelvo null en el caso contrario se añade
+                          //Esto es para preveer que cuando ya esté selecionado y hacer de nuevo click se siga añadiendo el elemento y no esté de forma repetida
+                          _seleccionados.any(
+                                (element) =>
+                                    element.id == _listaavatares[index].id,
+                              )
+                              ? null
+                              : _seleccionados.add(_listaavatares[index]);
+                        });
+                      },
+                      onDoubleTap: () {
+                        setState(() {
+                          _seleccionados.remove(_listaavatares[index]);
+                        });
+                      },
+                      child: Padding(
+                        padding: const EdgeInsetsGeometry.only(right: 10),
+                        child: Container(
+                          width: 300,
+                          color:
                               _seleccionados.any(
-                                    (element) =>
-                                        element.id == _listaavatares[index].id,
-                                  )
-                                  ? null
-                                  : _seleccionados.add(_listaavatares[index]);
-                            });
-                          },
-                          onDoubleTap: () {
-                            setState(() {
-                              _seleccionados.remove(_listaavatares[index]);
-                            });
-                          },
-                          child: Padding(
-                            padding: const EdgeInsetsGeometry.only(right: 10),
-                            child: Container(
-                              width: 300,
-                              color:
-                                  _seleccionados.any(
-                                    (element) =>
-                                        element.id == _listaavatares[index].id,
-                                  )
-                                  ? Color.fromRGBO(176, 32, 77, 1)
-                                  : Color.fromRGBO(14, 83, 98, 1),
-                              child: Column(
+                                (element) =>
+                                    element.id == _listaavatares[index].id,
+                              )
+                              ? Color.fromRGBO(176, 32, 77, 1)
+                              : Color.fromRGBO(14, 83, 98, 1),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Center(
+                                  child: Text(
+                                    "I'm ${_listaavatares[index].firstName} ",
+                                    style: TextStyle(
+                                      fontWeight: .bold,
+                                      color: Colors.grey[300],
+                                      fontSize: 30,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Center(
+                                child: Text(
+                                  "${_listaavatares[index].lastName}",
+                                  style: TextStyle(
+                                    fontWeight: .bold,
+                                    color: Colors.teal[500],
+                                    fontSize: 40,
+                                  ),
+                                ),
+                              ),
+                              Row(
                                 children: [
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Center(
-                                      child: Text(
-                                        "I'm ${_listaavatares[index].firstName} ",
-                                        style: TextStyle(
-                                          fontWeight: .bold,
-                                          color: Colors.grey[300],
-                                          fontSize: 30,
-                                        ),
+                                  Expanded(
+                                    child: SizedBox(
+                                      width: 160,
+                                      height: 160,
+                                      child: Image.asset(
+                                        _listaavatares[index].image!,
                                       ),
                                     ),
                                   ),
-                                  Center(
-                                    child: Text(
-                                      "${_listaavatares[index].lastName}",
-                                      style: TextStyle(
-                                        fontWeight: .bold,
-                                        color: Colors.teal[500],
-                                        fontSize: 40,
-                                      ),
-                                    ),
-                                  ),
-                                  Row(
+                                  Column(
+                                    crossAxisAlignment: .start,
                                     children: [
-                                      Expanded(
-                                        child: SizedBox(
-                                          width: 160,
-                                          height: 160,
-                                          child: Image.asset(
-                                            _listaavatares[index].image!,
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 5,
+                                        ),
+                                        child: Text(
+                                          "${_listaavatares[index].jobTitle}",
+                                          style: TextStyle(
+                                            fontWeight: .bold,
+                                            color: Colors.grey[300],
+                                            fontSize: 14,
                                           ),
                                         ),
                                       ),
-                                      Column(
-                                        crossAxisAlignment: .start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(right: 5),
-                                            child: Text(
-                                              "${_listaavatares[index].jobTitle}",
-                                              style: TextStyle(
-                                                fontWeight: .bold,
-                                                color: Colors.grey[300],
-                                                fontSize: 14,
-                                              ),
-                                            ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 5,
+                                        ),
+                                        child: Text(
+                                          "${_listaavatares[index].age}",
+                                          style: TextStyle(
+                                            fontWeight: .bold,
+                                            color: Colors.grey[300],
+                                            fontSize: 20,
                                           ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(right: 5),
-                                            child: Text(
-                                              "${_listaavatares[index].age}",
-                                              style: TextStyle(
-                                                fontWeight: .bold,
-                                                color: Colors.grey[300],
-                                                fontSize: 20,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ],
                               ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                  itemCount: _listaavatares.length,
+                ),
+              ),
+              if (_seleccionados.length >= 6)
+                Center(
+                  child: TextButton(
+                    onPressed: () {
+                      if (_seleccionados.length > 6) {
+                        showDialog(
+                          //El builder
+                          builder: (BuildContext context) =>
+                              //El alert dialog el titulo que me he inventado
+                              AlertDialog(
+                                title: const Text("Debe haber como maximo 6"),
+                                //EL contenido que más de lo mismo
+                                content: const Text(
+                                  "Seleccione quita personajes HASTA LLEGAR A LOS 6",
+                                ),
+                                //ahora pondré un botón que haga un pop y se quite la pantalla
+                                actions: [
+                                  //En las acciones digo que al ser presionado volver haga un pop de la pantalla emergente
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context, "Volver");
+                                    },
+                                    child: Text("Volver"),
+                                  ),
+                                ],
+                              ),
+                          //Y estoy obligado a pasarle el contexto por lo cual lo pongo
+                          context: context,
+                        );
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (BuildContext context) => glass_tile_game(
+                              numerosJugadores: _seleccionados.length,
                             ),
                           ),
                         );
-                      },
-                      itemCount: _listaavatares.length,
+                      }
+                    },
+                    child: Text(
+                      "HERE WE GOOOOOOOOOOOOOO!!!!!!!!!!!!!!!!!!!!!!!!",
                     ),
                   ),
-                if(_seleccionados.length>=6)
-                  Center(child: TextButton(onPressed: () {
-                    if(_seleccionados.length>6){
-                      showDialog(
-                        //El builder
-                        builder: (BuildContext context) =>
-                        //El alert dialog el titulo que me he inventado
-                        AlertDialog(
-                          title: const Text(
-                            "Debe haber como maximo 6",
-                          ),
-                          //EL contenido que más de lo mismo
-                          content: const Text(
-                            "Seleccione quita personajes HASTA LLEGAR A LOS 6",
-                          ),
-                          //ahora pondré un botón que haga un pop y se quite la pantalla
-                          actions: [
-                            //En las acciones digo que al ser presionado volver haga un pop de la pantalla emergente
-                            TextButton(
-                              onPressed: () {
-                                Navigator.pop(context, "Volver");
-                              },
-                              child: Text("Volver"),
-                            ),
-                          ],
-                        ),
-                        //Y estoy obligado a pasarle el contexto por lo cual lo pongo
-                        context: context,
-                      );
-                    }
-                    else {
-                    }
-                  }, child: Text("HERE WE GOOOOOOOOOOOOOO!!!!!!!!!!!!!!!!!!!!!!!!")) ,)
-                ],
-              ),
-            ),
+                ),
+            ],
           ),
+        ),
+      ),
     );
   }
 }
