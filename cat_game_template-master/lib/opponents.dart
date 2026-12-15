@@ -171,9 +171,9 @@ class _opponentsState extends State<opponents> {
                       itemCount: _listaavatares.length,
                     ),
                   ),
-                if(_seleccionados.length<6)
+                if(_seleccionados.length>=6)
                   Center(child: TextButton(onPressed: () {
-                    if(_seleccionados.length<6){
+                    if(_seleccionados.length>6){
                       showDialog(
                         //El builder
                         builder: (BuildContext context) =>
