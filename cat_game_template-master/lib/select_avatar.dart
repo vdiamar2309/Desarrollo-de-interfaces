@@ -117,7 +117,7 @@ class _select_avatarState extends State<select_avatar> {
           width: .infinity,
           //Wrap para que se ponga uno al lado de otro en el caso que no quepan más se pone abajo
           /* https://api.flutter.dev/flutter/widgets/Wrap-class.html
-          * Esto también lo copiñ
+          * Esto también lo copié
           * Más detallado https://youtu.be/z5iw2SeFx2M
           */
 
