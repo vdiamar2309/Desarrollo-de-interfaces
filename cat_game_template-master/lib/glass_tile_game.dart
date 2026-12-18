@@ -11,35 +11,35 @@
  */
 import 'dart:math';
 
+import 'package:cat_game/ui/panel_cristal.dart';
 import 'package:material_ui/material_ui.dart';
 
 class glass_tile_game extends StatefulWidget {
   final int _numerosJugadores;
-  const new({super.key, required this._numerosJugadores});
+  final String _imagenPersonaje;
+  const glass_tile_game({
+    super.key,
+    required this._numerosJugadores,
+    required this._imagenPersonaje,
+  });
 
   @override
   State<glass_tile_game> createState() => _glass_tile_gameState();
 }
 
 class _glass_tile_gameState extends State<glass_tile_game> {
-  List<List<bool>> _cristales = [];
-  List<bool> _rotos = [];
-  late int _intentos;
+  List<List<PanelCristal>> cristales = [];
+  List<PanelCristal> _rotos = [];
+  late int intentos;
   @override
   void initState() {
-    setState(() {
-      for (var i = 0; i < 8; i++) {
-        bool b = Random().nextBool();
-        List<bool> booleanos = [b, !b];
-        _cristales.add(booleanos);
-        //aprovecho para inicializar este
-        _rotos.add(false);
-        _intentos=widget._numerosJugadores;
-      }
-    });
+    super.initState();
+    cristales = inicializarListaPaneles();
+    intentos = Random().nextInt(widget._numerosJugadores) + 1;
   }
-  //
-  int _cristalActual = 1;
+
+  int _cristalActual = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,34 +59,62 @@ class _glass_tile_gameState extends State<glass_tile_game> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            for (int i = 0; i < _cristales.length; i++)
+            for (int i = 0; i < cristales.length; i++)
               Row(
                 mainAxisAlignment: .center,
                 children: [
-                  for (final booleano in _cristales[i])
+                  for (PanelCristal panel_cristal in cristales[i])
                     Padding(
                       padding: const EdgeInsets.all(8),
                       child: GestureDetector(
                         onTap: () {
-                          if(_cristalActual==i){
-                          if (booleano) {
-                            setState(() {
-                               _cristalActual++;
-                            });
-                          } else {
-                            _intentos--;
+                          if (_cristalActual == panel_cristal.index) {
+                            if (!panel_cristal.seRompe) {
+                              setState(() {
+                                _cristalActual++;
+                              });
+                            } else {
+                              setState(() {
+                                _rotos.add(panel_cristal);
+                                if (intentos != 0) {
+                                  intentos--;
+                                } else {
+                                  intentos=0;
+                                }
+                                if (intentos == 0) {
+                                  Navigator.pushNamed(context, '/loser');
+                                }
+                              });
                             }
                           }
                         },
                         child: Container(
                           width: 150,
-                          height: 75,
-                          color: booleano ? Colors.grey[500] : Colors.grey[200],
+                          height: 50,
+                          color: _rotos.contains(panel_cristal)
+                              ? Colors.grey[200]
+                              : Colors.grey[500],
                         ),
                       ),
                     ),
                 ],
               ),
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                Center(
+                  child: SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: Image.asset(widget._imagenPersonaje),
+                  ),
+                ),
+                Text(
+                  intentos.toString(),
+                  style: TextStyle(fontSize: 30, fontWeight: .bold),
+                ),
+              ],
+            ),
           ],
         ),
       ),
