@@ -105,3 +105,4 @@ build/
 **/ios/Flutter/.last_build_id
 **/android/gradlew
 **/android/gradlew.bat
+./Booleanos
