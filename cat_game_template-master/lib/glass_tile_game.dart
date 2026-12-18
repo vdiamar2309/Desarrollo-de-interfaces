@@ -9,8 +9,10 @@
 [] TODO: Navegar a la pantalla winner.dart si ganamos. 
 [] TODO: Mi código es legible y está bien comentando.
  */
+import 'dart:js_interop';
 import 'dart:math';
 
+import 'package:cat_game/ui/panel_cristal.dart';
 import 'package:material_ui/material_ui.dart';
 
 class glass_tile_game extends StatefulWidget {
@@ -22,24 +24,16 @@ class glass_tile_game extends StatefulWidget {
 }
 
 class _glass_tile_gameState extends State<glass_tile_game> {
-  List<List<bool>> _cristales = [];
-  List<bool> _rotos = [];
+  List<List<PanelCristal>> _cristales = [];
+  List<PanelCristal> _rotos = [];
   late int _intentos;
   @override
   void initState() {
-    setState(() {
-      for (var i = 0; i < 8; i++) {
-        bool b = Random().nextBool();
-        List<bool> booleanos = [b, !b];
-        _cristales.add(booleanos);
-        //aprovecho para inicializar este
-        _rotos.add(false);
-        _intentos=widget._numerosJugadores;
-      }
-    });
+      _cristales=inicializarListaPaneles();
+      _intentos=Random().nextInt(1)+widget._numerosJugadores;
   }
-  //
   int _cristalActual = 1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,25 +57,28 @@ class _glass_tile_gameState extends State<glass_tile_game> {
               Row(
                 mainAxisAlignment: .center,
                 children: [
-                  for (final booleano in _cristales[i])
+                  for (PanelCristal panel_cristal in _cristales[i])
                     Padding(
                       padding: const EdgeInsets.all(8),
                       child: GestureDetector(
                         onTap: () {
                           if(_cristalActual==i){
-                          if (booleano) {
+                          if (!panel_cristal.seRompe) {
                             setState(() {
                                _cristalActual++;
                             });
                           } else {
-                            _intentos--;
+                            setState(() {
+                               _rotos.add(panel_cristal);
+                               _intentos--;
+                            });
                             }
                           }
                         },
                         child: Container(
                           width: 150,
                           height: 75,
-                          color: booleano ? Colors.grey[500] : Colors.grey[200],
+                          color: _rotos.contains(panel_cristal) ? Colors.grey[500] : Colors.grey[200],
                         ),
                       ),
                     ),
