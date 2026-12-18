@@ -34,6 +34,8 @@ class _opponentsState extends State<opponents> {
         setState(() {
           _listaavatares.add(a);
         });
+      } else {
+        _imagenPersonaje = a.image!;
       }
     }
   }
@@ -41,7 +43,7 @@ class _opponentsState extends State<opponents> {
   List<Avatar> _seleccionados = [];
   final List<Avatar> _listaavatares = [];
   static const int _max = 6;
-
+  late String _imagenPersonaje;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -211,6 +213,7 @@ class _opponentsState extends State<opponents> {
                           MaterialPageRoute(
                             builder: (BuildContext context) => glass_tile_game(
                               numerosJugadores: _seleccionados.length,
+                              imagenPersonaje: _imagenPersonaje,
                             ),
                           ),
                         );
