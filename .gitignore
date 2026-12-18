@@ -101,8 +101,14 @@ build/
 .idea/
 .metadata
 
-/ios/ /profile
+/ios/
+/profile
 **/ios/Flutter/.last_build_id
 **/android/gradlew
 **/android/gradlew.bat
-./Booleanos
+android/
+ios/
+linux/
+web/
+windows/
+macos/
