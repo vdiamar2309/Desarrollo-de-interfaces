@@ -9,8 +9,6 @@ void main() {
     PanelCristal panel2 = new PanelCristal(seRompe: !panel1._seRompe);
     paneles.add([panel1, panel2]);
   }
-
-
 }
 
 class PanelCristal {
